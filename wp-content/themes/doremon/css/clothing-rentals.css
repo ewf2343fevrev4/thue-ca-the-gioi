@@ -1,0 +1,93 @@
+/* Scoped to clothing; Game selectors and styles are intentionally untouched. */
+.clothing-modal .clothing-dialog{width:900px;max-width:calc(100vw - 40px);max-height:calc(100dvh - 60px);overflow-y:auto;overscroll-behavior:contain;padding:38px 34px 28px;border-radius:24px;background:radial-gradient(ellipse at top right,rgba(114,230,255,.06),transparent 55%),#101416;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 100px #0007}
+.clothing-dialog h3{font:600 clamp(24px,4vw,34px)/1.2 "Space Grotesk";letter-spacing:-.035em;margin:14px 36px 10px 0;overflow-wrap:anywhere}
+.clothing-intro,.clothing-hint{color:#a2abb4;font-size:12px;line-height:1.75}
+.clothing-intro{margin-bottom:24px;max-width:600px}
+.clothing-picker-section{margin:20px 0 24px}
+.clothing-picker-section h4{display:flex;gap:12px;align-items:center;font:500 12px "Space Grotesk";color:var(--accent);margin-bottom:14px}
+.clothing-picker-section h4 span{color:#e4e9e8;font:500 14px "DM Sans"}
+.clothing-sizes{display:flex;flex-wrap:wrap;gap:12px}
+.clothing-sizes button{position:relative;overflow:hidden;min-width:62px;min-height:48px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#ffffff04;color:#bec7ce;transition:border-color .2s,background .2s,transform .2s}
+.clothing-sizes small{display:block;font-size:9px;line-height:1.5}
+.clothing-sizes button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:#b7ff4510}
+.clothing-sizes button:disabled{opacity:.32;cursor:not-allowed}
+.clothing-plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.clothing-plan{position:relative;overflow:hidden;text-align:left;display:flex;flex-direction:column;gap:12px;min-width:0;padding:20px 16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(150deg,#ffffff09,#ffffff02);transition:transform .25s,border-color .25s,box-shadow .25s}
+.clothing-plan>small{font-size:10px;color:#99a4ac}
+.clothing-plan>span:not(.clothing-wave){font:600 34px "Space Grotesk";letter-spacing:-.03em;white-space:nowrap}
+.clothing-plan em{font:400 12px "DM Sans";color:#9da9ae;letter-spacing:0}
+.clothing-plan strong{font:600 21px "Space Grotesk";letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.clothing-plan s{font-size:11px;color:#929da5;white-space:nowrap}
+.clothing-plan .clothing-no-discount{text-decoration:none}
+.clothing-plan b{font-size:10px;color:var(--accent);font-weight:500;border-top:1px solid #ffffff0d;padding-top:12px;margin-top:auto}
+.clothing-plan[aria-pressed="true"]{border-color:var(--accent);background:linear-gradient(150deg,#b7ff4514,#72e6ff04);box-shadow:0 0 0 1px #b7ff4512}
+.clothing-plan:hover,.clothing-sizes button:hover:not(:disabled){transform:translateY(-3px);border-color:#72e6ff70}
+.clothing-dates{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0 8px}
+.clothing-dates label{display:flex;flex-direction:column;gap:9px;color:#b6c1c8;font-size:12px}
+.clothing-dates input{width:100%;min-width:0;color-scheme:dark;border:1px solid var(--line);border-radius:10px;background:#ffffff04;color:#f2f5f3;font:400 14px "DM Sans";padding:12px;min-height:46px}
+.clothing-dates input[readonly],.clothing-dates input:disabled{opacity:.7;cursor:default}
+.clothing-costs{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:18px;padding:18px 20px;margin-top:24px;border:1px solid #ffffff0d;border-radius:14px;background:#ffffff03}
+.clothing-costs>div{display:flex;flex-direction:column;gap:9px;min-width:0}
+.clothing-costs span{font-size:11px;color:#98a5ad}
+.clothing-costs strong{font:600 19px "Space Grotesk";white-space:nowrap;font-variant-numeric:tabular-nums}
+.clothing-cost-total{border-left:1px solid var(--line);padding-left:18px}
+.clothing-cost-total strong{color:var(--accent)}
+.clothing-feedback{font-size:12px;line-height:1.7;color:#acbcc3;min-height:42px;margin:18px 0}
+.clothing-dialog>.btn{width:100%;position:relative;overflow:hidden;justify-content:center;gap:16px;min-height:52px;border-radius:12px}
+.clothing-dialog>.btn:disabled{opacity:.4;cursor:default;transform:none}
+.clothing-modal button:focus-visible,.clothing-modal input:focus-visible,.account-clothing button:focus-visible,.clothing-details summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.clothing-cart-item{align-items:flex-start;gap:12px}
+.clothing-cart-item .drawer-item-info{min-width:0}
+.clothing-cart-item h4{overflow-wrap:anywhere;line-height:1.5}
+.clothing-cart-item .drawer-item-info>span{line-height:1.6}
+.clothing-cart-links{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:8px}
+.clothing-cart-links button{font-size:11px;padding:4px 0;background:transparent;color:var(--accent);text-decoration:underline}
+.clothing-cart-links .drawer-item-remove{color:#ff9696;margin:0}
+.clothing-cart-error{font-size:11px;line-height:1.6;color:#ffb29e}
+.clothing-cart-breakdown{display:grid;gap:8px;margin:14px 0;font-size:12px}
+.clothing-cart-breakdown>div{display:flex;justify-content:space-between;gap:12px;color:#a6b1ba}
+.clothing-cart-breakdown strong{color:#e0e8e6;white-space:nowrap;font-weight:500}
+.account-clothing{padding:64px 0 100px;scroll-margin-top:150px;border-top:1px solid var(--line)}
+.clothing-eyebrow{display:inline-flex;padding:9px 14px;border:1px solid #72e6ff20;border-radius:100px;background:#72e6ff06;color:#b8cbd2;font-size:10px;letter-spacing:.16em;margin-bottom:24px}
+.clothing-library-heading{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:30px}
+.clothing-library-heading h2{font:600 clamp(26px,4vw,40px) "Space Grotesk";margin-bottom:12px;letter-spacing:-.03em}
+.clothing-library-heading p{font-size:13px;color:#9facb6;line-height:1.8}.clothing-library-heading p strong{color:#d8e4dc;font-weight:500}.clothing-library-heading p>span{margin:0 7px}.clothing-library-heading>.rental-btn{border-radius:12px;gap:22px;flex-shrink:0}
+.clothing-history-filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.clothing-history-filters button{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:10px 16px;border:1px solid var(--line);border-radius:100px;background:#ffffff04;color:#aeb9c1;font-size:12px;transition:background .2s,color .2s,border-color .2s}.clothing-filter-count{font-size:10px;font-variant-numeric:tabular-nums;opacity:.7}.clothing-history-filters button:hover{border-color:#b7ff4550}
+.clothing-history-filters button[aria-pressed="true"]{background:var(--accent);color:#0c1309;border-color:var(--accent)}
+.clothing-history-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.clothing-history-card{min-width:0;overflow:hidden;border:1px solid #ffffff12;border-radius:22px;background:#111619;box-shadow:0 12px 36px #0002;transition:transform .25s,border-color .25s,box-shadow .25s}
+.clothing-history-card:hover{transform:translateY(-3px);border-color:#72e6ff40;box-shadow:0 18px 45px #0003}
+.clothing-history-top{display:grid;grid-template-columns:112px minmax(0,1fr);gap:22px;align-items:center;padding:24px;background:radial-gradient(ellipse at 100% 0,#72e6ff08,transparent 70%);border-bottom:1px solid #ffffff0a}
+.account-clothing .clothing-history-image{position:relative;isolation:isolate;overflow:hidden;width:112px;height:136px;min-height:0;border-radius:14px;background:#f2f2f0;display:grid;place-items:center;font:600 12px "Space Grotesk";color:#516367}
+.account-clothing .clothing-history-image img{position:absolute;inset:0;display:block;width:100%;height:100%;min-width:0;min-height:0!important;max-width:100%;max-height:100%;object-fit:contain;object-position:center;margin:0;border-radius:0}
+.clothing-history-identity{min-width:0}.clothing-history-identity h3{font:600 clamp(19px,2vw,24px)/1.3 "Space Grotesk";letter-spacing:-.025em;margin:12px 0 7px;overflow-wrap:anywhere;color:#f0f4f2}
+.clothing-history-identity>small{font-size:11px;color:#94a4ac}.clothing-rental-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.clothing-rental-tags>span{font-size:10px;color:#b8c6ca;border:1px solid #ffffff0d;border-radius:6px;padding:4px 9px;background:#ffffff03}.clothing-rental-tags b{font-weight:600;color:#e8efea;margin-left:4px}
+.clothing-history-body{position:relative;padding:22px 24px 24px;background:#111619}
+.clothing-status{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:500;line-height:1.5;padding:6px 10px;border-radius:100px;color:#b7c5ce;background:#ffffff08}.clothing-status:before{content:"";width:5px;height:5px;flex-shrink:0;border-radius:50%;background:currentColor}
+.clothing-status.is-waiting{background:#ffd16610;color:#edce8a}.clothing-status.is-active{background:#b7ff4510;color:var(--accent)}.clothing-status.is-due{background:#ffba6914;color:#ffd098}.clothing-status.is-overdue{background:#ff737314;color:#ffaaa5}.clothing-status.is-returned{background:#72baff12;color:#99c5ee}
+.clothing-history-body dl{font-size:12px}.clothing-history-body dt{color:#99a9b2}.clothing-history-body dd{margin:0;color:#edf3ef;font-variant-numeric:tabular-nums;white-space:nowrap}
+.clothing-rental-calendar{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px 18px;background:#080c0e66;border:1px solid #ffffff08;border-radius:12px}.clothing-rental-calendar>div{min-width:0;display:grid;gap:8px}.clothing-rental-calendar>div+div{border-left:1px solid #ffffff12;padding-left:18px}.clothing-rental-calendar dt{font-size:10px;line-height:1.5}.clothing-rental-calendar dd{font:500 clamp(14px,1.6vw,19px)/1.4 "Space Grotesk";letter-spacing:-.02em}
+.clothing-rental-money{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}.clothing-rental-money>div{display:grid;gap:7px}.clothing-rental-money>div+div{text-align:right}.clothing-rental-money dt{font-size:11px}.clothing-rental-money dd{font-size:16px;font-weight:500}
+.clothing-rental-message{display:flex;align-items:center;gap:9px;color:#b1c2b7;background:#b7ff4506;border:1px solid #b7ff4514;border-radius:10px;padding:12px 14px;font-size:12px;line-height:1.6}.clothing-rental-message.is-waiting{color:#d1c19f;background:#ffd16605;border-color:#ffd16618}.clothing-state-dot{display:inline-block;flex-shrink:0;width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px #b7ff4508}.clothing-alert .clothing-state-dot{margin-right:8px}
+.clothing-return-confirmation{padding:12px 14px;border:1px solid #72baff20;background:#72baff05;border-radius:10px;color:#aec3d1;font-size:12px;line-height:1.7}
+.clothing-alert{font-size:12px;line-height:1.7;padding:12px 14px;border:1px solid #ffd16624;border-radius:10px;background:#ffd16605;color:#e2c994}
+.clothing-alert.is-overdue{border-color:#ff73732b;color:#f4aaa1;background:#ff737305}
+.clothing-refund{font-size:12px;line-height:1.7;color:#accdde;margin:10px 0}
+.clothing-details{margin:16px 0 0;border-top:1px solid var(--line);padding:14px 0;color:#aab8c0;font-size:12px;line-height:1.8}
+.clothing-details summary{cursor:pointer;color:#d6e3e6}.clothing-details p{margin-top:8px}
+.clothing-history-body .clothing-renew{position:relative;overflow:hidden;width:100%;justify-content:center;min-height:46px;padding:12px 18px;font-size:12px;border-radius:10px;border-color:#b7ff4528;background:#b7ff4508;color:#c7e4a8}.clothing-history-body .clothing-renew:hover{background:#b7ff4515;border-color:#b7ff4560}
+.clothing-history-empty{padding:50px 20px;text-align:center;color:#9caab3;border:1px dashed var(--line);border-radius:16px}
+.account-clothing [hidden],.clothing-cart-breakdown[hidden]{display:none!important}
+.clothing-page-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));max-width:650px;gap:16px!important}
+.clothing-page-actions .rental-btn{justify-content:space-between;line-height:1.5}
+.clothing-card-rent{display:block;width:100%;border-top:1px solid var(--line);padding:16px 20px;text-align:left;color:var(--accent);background:#b7ff4508}
+.clothing-wave{position:absolute!important;left:50%;top:50%;width:150%;aspect-ratio:1;min-height:0!important;border:1px solid currentColor;border-radius:50%;pointer-events:none;opacity:0;animation:clothing-ripple .8s ease-out;transform:translate(-50%,-50%) scale(.1)}
+@keyframes clothing-ripple{0%{opacity:.4;transform:translate(-50%,-50%) scale(.1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.2)}}
+@media(max-width:850px){.clothing-plans{grid-template-columns:repeat(2,minmax(0,1fr))}.clothing-modal .clothing-dialog{width:650px}.clothing-history-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.clothing-library-heading{align-items:flex-start;flex-direction:column}}
+@media(max-width:600px){.clothing-modal .clothing-dialog{max-width:calc(100vw - 24px);padding:32px 18px 22px;max-height:calc(100dvh - 44px)}.clothing-plans{gap:12px}.clothing-plan{padding:18px 12px}.clothing-plan strong{font-size:19px}.clothing-dates{gap:12px}.clothing-costs{grid-template-columns:1fr 1fr;gap:14px;padding:16px}.clothing-cost-total{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding:14px 0 0;flex-direction:row!important;justify-content:space-between}.clothing-costs strong{font-size:18px}.clothing-history-grid{grid-template-columns:1fr}.account-clothing{padding:48px 0 70px}.clothing-page-actions{gap:12px!important}.clothing-page-actions .rental-btn{font-size:12px;padding:12px 14px}}
+@media(max-width:360px){.clothing-plans,.clothing-dates,.clothing-page-actions{grid-template-columns:1fr}}
+@media(max-width:1000px){.clothing-history-grid{grid-template-columns:1fr}.clothing-library-heading{align-items:flex-start;flex-direction:column}}
+@media(max-width:850px){.account-clothing .clothing-history-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.clothing-history-top{grid-template-columns:88px minmax(0,1fr);gap:16px;padding:18px}.account-clothing .clothing-history-image{width:88px;height:112px;border-radius:10px}.clothing-history-identity h3{font-size:19px}.clothing-history-body{padding:18px}.clothing-rental-calendar{padding:14px 12px;gap:10px}.clothing-rental-calendar>div+div{padding-left:12px}.clothing-rental-calendar dd{font-size:15px}.clothing-rental-money dd{font-size:14px}.clothing-history-filters{gap:8px}.clothing-history-filters button{padding:9px 12px;font-size:11px}.clothing-library-heading p>strong{display:block}.clothing-library-heading p>span{display:none}}
+@media(prefers-reduced-motion:reduce){.clothing-plan,.clothing-sizes button,.clothing-history-card{transition:none;transform:none!important}.clothing-wave{display:none;animation:none}}

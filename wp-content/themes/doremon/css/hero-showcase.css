@@ -1,0 +1,561 @@
+/**
+ * 3D Revolving Glass Showcase (Thang kính xoay 3D Game & Quần áo)
+ * Hardware-accelerated CSS 3D transforms, lightweight, zero WebGL dependencies.
+ */
+
+.hero-showcase {
+	position: relative;
+	width: 100%;
+	max-width: 540px;
+	height: 570px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	perspective: 1150px;
+	perspective-origin: 50% 48%;
+	user-select: none;
+	-webkit-user-select: none;
+	touch-action: pan-y;
+	cursor: grab;
+	z-index: 2;
+}
+
+.hero-showcase:active {
+	cursor: grabbing;
+}
+
+/* Ambient glow background */
+.showcase-ambient-glow {
+	position: absolute;
+	width: 480px;
+	height: 480px;
+	border-radius: 50%;
+	background: radial-gradient(circle, rgba(114, 230, 255, 0.12) 0%, rgba(183, 255, 69, 0.08) 45%, transparent 70%);
+	filter: blur(40px);
+	pointer-events: none;
+	z-index: 0;
+}
+
+/* Đôi mắt Demon ma mị (ĐộReMon Demon Eyes) */
+.demon-eyes-wrapper {
+	position: absolute;
+	top: 10px;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 230px;
+	height: 74px;
+	z-index: 3;
+	pointer-events: auto;
+	cursor: pointer;
+	transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.demon-eyes-aura {
+	position: absolute;
+	inset: -30px -50px;
+	background: radial-gradient(ellipse at center, rgba(255, 23, 68, 0.28) 0%, rgba(157, 0, 255, 0.15) 45%, transparent 72%);
+	filter: blur(18px);
+	pointer-events: none;
+	opacity: 0.85;
+	animation: demonAuraPulse 3.5s infinite ease-in-out alternate;
+}
+
+@keyframes demonAuraPulse {
+	0% { opacity: 0.6; transform: scale(0.95); }
+	100% { opacity: 1; transform: scale(1.08); }
+}
+
+.demon-eyes-svg {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+	filter: drop-shadow(0 0 16px rgba(255, 23, 68, 0.75)) drop-shadow(0 0 32px rgba(255, 0, 85, 0.45));
+	transition: filter 0.28s ease;
+}
+
+.demon-eyes-wrapper:hover .demon-eyes-svg {
+	filter: drop-shadow(0 0 24px rgba(255, 23, 68, 0.95)) drop-shadow(0 0 45px rgba(255, 0, 85, 0.65)) drop-shadow(0 0 60px rgba(183, 255, 69, 0.25));
+}
+
+.demon-eyes-wrapper.is-angry {
+	transform: translateX(-50%) scale(1.18);
+}
+
+.demon-eyes-wrapper.is-angry .demon-eyes-svg {
+	filter: drop-shadow(0 0 35px #ff1744) drop-shadow(0 0 60px #ff0055) drop-shadow(0 0 80px rgba(255, 255, 255, 0.8));
+}
+
+.eye-flame {
+	opacity: 0.85;
+	animation: flameFlicker 2.5s infinite ease-in-out alternate;
+}
+
+@keyframes flameFlicker {
+	0% { opacity: 0.6; transform: scale(0.96); }
+	100% { opacity: 1; transform: scale(1.04); }
+}
+
+.demon-eye-group {
+	transform-origin: 50% 50%;
+	transition: transform 0.1s ease-out;
+}
+
+.demon-eyes-wrapper.is-blinking .demon-eye-group {
+	transform: scaleY(0.04);
+}
+
+.demon-eyes-wrapper:hover .demon-eye-group,
+.demon-eyes-wrapper.is-narrowed .demon-eye-group {
+	transform: scaleY(0.82);
+}
+
+/* Top canopy ring (Vòm kính treo phía trên) */
+.showcase-canopy {
+	position: absolute;
+	top: 32px;
+	width: 320px;
+	height: 320px;
+	border-radius: 50%;
+	transform: rotateX(76deg) translateZ(0);
+	pointer-events: none;
+	z-index: 1;
+	transform-style: preserve-3d;
+}
+
+.canopy-outer {
+	position: absolute;
+	inset: 0;
+	border-radius: 50%;
+	border: 1.5px solid rgba(114, 230, 255, 0.35);
+	box-shadow: 0 0 25px rgba(114, 230, 255, 0.25), inset 0 0 15px rgba(183, 255, 69, 0.2);
+}
+
+.canopy-inner {
+	position: absolute;
+	inset: 22px;
+	border-radius: 50%;
+	border: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+.canopy-core {
+	position: absolute;
+	inset: 48%;
+	border-radius: 50%;
+	background: #72e6ff;
+	box-shadow: 0 0 16px #72e6ff;
+}
+
+/* Central vertical holographic light beam */
+.showcase-axis {
+	position: absolute;
+	top: 15%;
+	bottom: 18%;
+	width: 2px;
+	background: linear-gradient(180deg, transparent 0%, rgba(114, 230, 255, 0.45) 25%, rgba(183, 255, 69, 0.4) 75%, transparent 100%);
+	filter: blur(1px);
+	pointer-events: none;
+	z-index: 1;
+}
+
+/* Bottom pedestal (Bệ đĩa kính phát sáng phía dưới) */
+.showcase-pedestal {
+	position: absolute;
+	bottom: 30px;
+	width: 360px;
+	height: 360px;
+	border-radius: 50%;
+	transform: rotateX(76deg) translateZ(0);
+	pointer-events: none;
+	z-index: 1;
+}
+
+.pedestal-base {
+	position: absolute;
+	inset: 0;
+	border-radius: 50%;
+	background: radial-gradient(circle, rgba(114, 230, 255, 0.16) 0%, rgba(183, 255, 69, 0.08) 50%, transparent 72%);
+	border: 2px solid rgba(114, 230, 255, 0.4);
+	box-shadow: 0 0 35px rgba(114, 230, 255, 0.3), inset 0 0 25px rgba(183, 255, 69, 0.2);
+}
+
+.pedestal-glow {
+	position: absolute;
+	inset: 24px;
+	border-radius: 50%;
+	border: 1px solid rgba(183, 255, 69, 0.35);
+	box-shadow: 0 0 20px rgba(183, 255, 69, 0.25);
+}
+
+.pedestal-rings {
+	position: absolute;
+	inset: 50px;
+	border-radius: 50%;
+	border: 1px dashed rgba(255, 255, 255, 0.25);
+}
+
+/* 3D Stage & Rotor */
+.showcase-stage {
+	position: relative;
+	width: 215px;
+	height: 325px;
+	transform-style: preserve-3d;
+	z-index: 2;
+}
+
+.showcase-rotor {
+	position: absolute;
+	inset: 0;
+	transform-style: preserve-3d;
+	will-change: transform;
+	transform: rotateX(-4deg) rotateY(0deg);
+}
+
+/* Individual Showcase Card */
+.showcase-card {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 215px;
+	height: 325px;
+	transform-style: preserve-3d;
+	will-change: transform, opacity, filter;
+	transition: box-shadow 0.25s ease;
+}
+
+.card-glass-frame {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	height: 100%;
+	padding: 10px;
+	background: linear-gradient(155deg, rgba(22, 27, 34, 0.88), rgba(10, 13, 17, 0.94));
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	border-radius: 16px;
+	box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+	backdrop-filter: blur(14px);
+	-webkit-backdrop-filter: blur(14px);
+	text-decoration: none;
+	color: #fff;
+	overflow: hidden;
+	transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Real-world glass shine reflection */
+.card-shine {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.08) 42%, rgba(255, 255, 255, 0.18) 50%, transparent 58%);
+	pointer-events: none;
+	border-radius: 16px;
+	opacity: 0.6;
+	transition: opacity 0.3s ease;
+}
+
+/* Card Header */
+.card-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 8px;
+	z-index: 2;
+}
+
+.card-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 4px 8px;
+	border-radius: 100px;
+	font-family: "Space Grotesk", sans-serif;
+	font-size: 9px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	border: 1px solid rgba(255, 255, 255, 0.15);
+	background: rgba(0, 0, 0, 0.45);
+	backdrop-filter: blur(8px);
+}
+
+.card-badge i {
+	font-style: normal;
+	font-size: 10px;
+}
+
+.card-badge-game {
+	color: #72e6ff;
+	border-color: rgba(114, 230, 255, 0.35);
+	box-shadow: 0 0 10px rgba(114, 230, 255, 0.2);
+}
+
+.card-badge-fashion {
+	color: #b7ff2a;
+	border-color: rgba(183, 255, 69, 0.35);
+	box-shadow: 0 0 10px rgba(183, 255, 69, 0.2);
+}
+
+.card-category {
+	font-size: 9px;
+	font-weight: 500;
+	letter-spacing: 0.06em;
+	color: #8a929d;
+	text-transform: uppercase;
+	max-width: 100px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* Card Media / Thumbnail */
+.card-media {
+	position: relative;
+	width: 100%;
+	height: 180px;
+	border-radius: 10px;
+	overflow: hidden;
+	background: #0f1217;
+	z-index: 2;
+}
+
+.card-media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.card-placeholder {
+	width: 100%;
+	height: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 42px;
+	background: linear-gradient(145deg, #182029, #0d1116);
+}
+
+.card-media-overlay {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(180deg, transparent 65%, rgba(10, 13, 17, 0.85) 100%);
+	pointer-events: none;
+}
+
+/* Card Footer */
+.card-footer {
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	flex: 1;
+	padding-top: 8px;
+	z-index: 2;
+}
+
+.card-title {
+	margin: 0 0 5px 0;
+	font-family: "Space Grotesk", sans-serif;
+	font-size: 13.5px;
+	font-weight: 700;
+	line-height: 1.25;
+	color: #fff;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.card-pricing {
+	display: flex;
+	align-items: baseline;
+	gap: 6px;
+}
+
+.card-pricing strong {
+	font-family: "Space Grotesk", sans-serif;
+	font-size: 15.5px;
+	font-weight: 700;
+	color: #b7ff2a;
+	line-height: 1;
+	text-shadow: 0 0 10px rgba(183, 255, 69, 0.3);
+}
+
+.showcase-card-game .card-pricing strong {
+	color: #72e6ff;
+	text-shadow: 0 0 10px rgba(114, 230, 255, 0.3);
+}
+
+.pricing-unit {
+	font-size: 10px;
+	font-weight: 500;
+	color: #8c939f;
+	letter-spacing: 0.04em;
+}
+
+/* Hover effects */
+.card-glass-frame:hover {
+	border-color: rgba(255, 255, 255, 0.35);
+	box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7), 0 0 25px rgba(114, 230, 255, 0.35);
+	transform: translateZ(12px);
+}
+
+.showcase-card-fashion .card-glass-frame:hover {
+	box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7), 0 0 25px rgba(183, 255, 69, 0.35);
+}
+
+.card-glass-frame:hover .card-media img {
+	transform: scale(1.08);
+}
+
+.card-glass-frame:hover .card-shine {
+	opacity: 1;
+}
+
+/* Quick Nav Buttons */
+.showcase-nav-btn {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 38px;
+	height: 38px;
+	border-radius: 50%;
+	background: rgba(18, 22, 28, 0.75);
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	border: 1px solid rgba(255, 255, 255, 0.16);
+	color: #fff;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	z-index: 10;
+	transition: all 0.25s ease;
+	padding: 0;
+}
+
+.showcase-btn-prev {
+	left: -8px;
+}
+
+.showcase-btn-next {
+	right: -8px;
+}
+
+.showcase-nav-btn:hover {
+	background: rgba(30, 36, 46, 0.95);
+	border-color: #72e6ff;
+	color: #72e6ff;
+	box-shadow: 0 0 16px rgba(114, 230, 255, 0.35);
+	transform: translateY(-50%) scale(1.1);
+}
+
+/* Interactive Hint */
+.showcase-hint {
+	position: absolute;
+	bottom: 0px;
+	left: 0;
+	right: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	font-family: "DM Sans", sans-serif;
+	font-size: 11px;
+	letter-spacing: 0.05em;
+	color: #8c939f;
+	pointer-events: none;
+	z-index: 10;
+}
+
+.hint-dot {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: #72e6ff;
+	box-shadow: 0 0 10px #72e6ff;
+	animation: pulseGlow 2s infinite ease-in-out;
+}
+
+@keyframes pulseGlow {
+	0%, 100% { opacity: 0.4; transform: scale(0.9); }
+	50% { opacity: 1; transform: scale(1.2); box-shadow: 0 0 14px #72e6ff; }
+}
+
+/* Responsive Rules */
+@media (max-width: 680px) {
+	.hero-showcase {
+		height: 440px;
+		max-width: 380px;
+		perspective: 900px;
+	}
+
+	.showcase-stage {
+		width: 170px;
+		height: 265px;
+	}
+
+	.showcase-card {
+		width: 170px;
+		height: 265px;
+	}
+
+	.card-glass-frame {
+		padding: 8px;
+		border-radius: 13px;
+	}
+
+	.card-media {
+		height: 138px;
+	}
+
+	.card-title {
+		font-size: 12px;
+		margin-bottom: 4px;
+	}
+
+	.card-pricing strong {
+		font-size: 13px;
+	}
+
+	.pricing-unit {
+		font-size: 9px;
+	}
+
+	.demon-eyes-wrapper {
+		width: 165px;
+		height: 54px;
+		top: 10px;
+		left: 50%;
+	}
+
+	.showcase-canopy {
+		top: 15px;
+		width: 250px;
+		height: 250px;
+	}
+
+	.showcase-pedestal {
+		bottom: 25px;
+		width: 280px;
+		height: 280px;
+	}
+
+	.showcase-nav-btn {
+		width: 32px;
+		height: 32px;
+	}
+
+	.showcase-hint {
+		bottom: -10px;
+		font-size: 9.5px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.card-glass-frame,
+	.showcase-rotor,
+	.showcase-card {
+		transition: none !important;
+		animation: none !important;
+	}
+}
+

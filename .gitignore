@@ -1,0 +1,29 @@
+# WordPress sensitive configuration (database credentials, salts)
+wp-config.php
+
+# Secrets & certificates
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# WordPress runtime, logs & temporary folders
+wp-content/upgrade/
+wp-content/cache/
+wp-content/jetpack-waf/
+wp-content/uploads/wc-logs/
+*.log
+debug.log
+error_log
+
+# Database dumps & archives
+*.sql
+*.zip
+*.rar
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini

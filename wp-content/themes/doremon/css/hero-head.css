@@ -1,0 +1,42 @@
+/* Scoped to the replacement illustration; the rest of the hero is untouched. */
+.hero-head {
+  position: relative;
+  z-index: 2;
+  display: block;
+  flex: 0 1 500px;
+  width: 100%;
+  max-width: 500px;
+  height: 540px;
+  padding: 0;
+  border: 0;
+  border-radius: 40%;
+  background: transparent;
+  appearance: none;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+.hero-head:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.hero-head-aura {
+  position: absolute;
+  inset: 12% -3% 8%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 35% 45%,rgba(114,230,255,.12),transparent 55%),radial-gradient(ellipse at 70% 60%,rgba(161,102,255,.13),transparent 58%);
+  filter: blur(18px);
+  pointer-events: none;
+}
+.hero-head-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; opacity: 0; pointer-events: none; transition: opacity .65s ease; }
+.hero-head.is-ready .hero-head-canvas { opacity: 1; }
+.hero-head.is-ready .hero-head-fallback { opacity: 0; visibility: hidden; }
+.hero-head-hint { position: absolute; bottom: 20px; left: 0; right: 0; display: flex; align-items: center; justify-content: center; gap: 8px; color: #99a6b4; font: 10px/1.5 "DM Sans",sans-serif; letter-spacing: .06em; pointer-events: none; }
+.hero-head-hint i { width: 5px; height: 5px; border-radius: 50%; background: #72e6ff; box-shadow: 0 0 10px #72e6ff; }
+/* A lightweight illustration also covers loading and devices without WebGL2. */
+.hero-head-fallback { position: absolute; top: 20%; left: 19%; width: 62%; height: 60%; transition: opacity .4s ease; transform: rotate(-7deg); pointer-events: none; }
+.hero-head-shell { position: absolute; inset: 0; border-radius: 47% 47% 42% 42%; border: 2px solid #78838e; background: radial-gradient(ellipse at 32% 14%,#77838b 0, #313a47 17%,#11151d 52%,#05080c 80%); box-shadow: inset -9px -8px 20px #020306,inset 3px 0 12px #72e6ff66,15px 20px 40px #0008; }
+.hero-head-glass { position: absolute; inset: 31% -4% 30%; border: 7px solid #232e3b; border-radius: 35% 35% 40% 40%; display: flex; align-items: center; justify-content: space-evenly; background: linear-gradient(115deg,#72e6ff,#ac69ff 48%,#b7ff45); box-shadow: 0 0 18px #72e6ff44,inset 0 3px 5px #fff9; overflow: hidden; }
+.hero-head-glass:after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg,transparent 0 3px,#05091233 3px 4px); }
+.hero-head-glass i { width: 24%; aspect-ratio: 1; border: 5px solid #edfffd; border-radius: 50%; background: #0b1a37; box-shadow: 0 0 14px #fff; }
+.hero-head-mask { position: absolute; left: 30%; right: 30%; bottom: 9%; height: 22%; border-radius: 24% 24% 40% 40%; border: 2px solid #626f7c; background: repeating-linear-gradient(90deg,#0e1219 0 8px,#435464 8px 10px); }
+.hero-head-ear { position: absolute; top: 37%; width: 19%; height: 27%; border: 5px solid #26313c; border-radius: 45%; background: #131b25; box-shadow: inset 0 0 0 3px #72e6ff,inset 0 0 14px #72e6ff; }
+.hero-head-ear-left { left: -10%; }.hero-head-ear-right { right: -10%; }
+@media(max-width:600px) { .hero-head { height: 400px; max-width: 360px; }.hero-head-hint { bottom: 0; font-size: 9px; } }
+@media(prefers-reduced-motion:reduce) { .hero-head-canvas,.hero-head-fallback { transition: none; } }

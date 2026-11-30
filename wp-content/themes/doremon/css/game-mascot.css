@@ -1,0 +1,99 @@
+/* Each supplied atlas contains a 3 x 3 grid of aligned poses. */
+.game-mascots {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  pointer-events: none;
+}
+.game-mascot {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  pointer-events: auto;
+  width: 140px;
+  height: 140px;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.game-mascot[hidden] { display: none; }
+.game-mascot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.game-mascot-body {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 78%;
+}
+.game-mascot-sheet {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-size: 300% 300%;
+  background-repeat: no-repeat;
+}
+.game-mascot-directions {
+  background-image: url('../assets/mascots/drone-directions.webp');
+  background-position: 50% 50%;
+}
+.game-mascot-reactions {
+  background-image: url('../assets/mascots/drone-reactions.webp');
+  background-position: 0 0;
+  opacity: 0;
+}
+.game-mascot-knight .game-mascot-directions {
+  background-image: url('../assets/mascots/knight-directions.webp');
+}
+.game-mascot-knight .game-mascot-reactions {
+  background-image: url('../assets/mascots/knight-reactions.webp');
+}
+.game-mascot-scout .game-mascot-directions {
+  background-image: url('../assets/mascots/scout-directions.webp');
+}
+.game-mascot-scout .game-mascot-reactions {
+  background-image: url('../assets/mascots/scout-reactions.webp');
+}
+.game-mascot-ballerina .game-mascot-directions {
+  background-image: url('../assets/mascots/ballerina-directions.webp');
+}
+.game-mascot-ballerina .game-mascot-reactions {
+  background-image: url('../assets/mascots/ballerina-reactions.webp');
+}
+.game-mascot-kamran .game-mascot-directions {
+  background-image: url('../assets/mascots/kamran-directions.webp');
+}
+.game-mascot-kamran .game-mascot-reactions {
+  background-image: url('../assets/mascots/kamran-reactions.webp');
+}
+.game-mascot-skater .game-mascot-directions {
+  background-image: url('../assets/mascots/skater-directions.webp');
+}
+.game-mascot-skater .game-mascot-reactions {
+  background-image: url('../assets/mascots/skater-reactions.webp');
+}
+.game-mascot.is-reacting .game-mascot-directions { opacity: 0; }
+.game-mascot.is-reacting .game-mascot-reactions { opacity: 1; }
+/* Keep the mascot clear of dialogs, the cart and add-to-cart notifications. */
+body.no-scroll .game-mascots { visibility: hidden; }
+body:has(.toast.show) .game-mascots { bottom: max(100px, env(safe-area-inset-bottom)); }
+@media (max-width: 600px) {
+  .game-mascots {
+    right: max(8px, env(safe-area-inset-right));
+    bottom: max(10px, env(safe-area-inset-bottom));
+  }
+  .game-mascot {
+    width: 100px;
+    height: 100px;
+  }
+}

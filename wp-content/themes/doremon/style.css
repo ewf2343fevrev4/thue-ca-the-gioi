@@ -1,0 +1,1228 @@
+/*
+Theme Name: Thue Ca The Gioi
+Theme URI: https://example.com/
+Author: Your Name
+Author URI: https://example.com/
+Description: Giao dien WordPress cho website cho thue game va quan ao "Thue Ca The Gioi", chuyen doi tu file HTML/CSS/JS tinh sang theme WordPress.
+Version: 1.0
+Requires at least: 5.9
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: doremon
+*/
+
+*{margin:0;padding:0;box-sizing:border-box}
+.game-rental-receipts{margin:0 0 18px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12px;line-height:1.7;color:#aab8c0}.game-rental-receipts summary{cursor:pointer;color:#d6e3e6}.game-rental-receipts p{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;margin-top:10px}.game-rental-receipts summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.rental-search{display:flex;align-items:center;gap:10px}.rental-search input{flex:1;min-width:0}.rental-search .rental-utilities{width:auto;margin:0;justify-content:flex-start}.rental-wish-btn{width:44px;padding:0;justify-content:center;font-size:25px;line-height:1}.rental-wish-btn span{display:block}.rental-wish-btn b{position:absolute;margin:-28px -28px 0 0}.rental-wish-btn{position:relative}@media(max-width:900px){.rental-search{width:100%}}@media(max-width:600px){.rental-search{align-items:stretch;flex-wrap:wrap}.rental-search input{flex-basis:100%}.rental-search .rental-utilities{width:100%;justify-content:flex-end}.rental-search .rental-utility-btn{flex:0 0 auto}}
+.rental-utilities{display:flex;justify-content:flex-end;gap:10px;width:min(1180px,calc(100% - 40px));margin:-55px auto 80px}.rental-utility-btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:#0e1012;color:#fff;font-size:12px;font-weight:700;cursor:pointer;transition:.25s}.rental-utility-btn:hover{border-color:var(--lime);background:rgba(183,255,42,.08);transform:translateY(-2px)}.rental-utility-btn b{display:grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:50%;background:var(--lime);color:#0a0c09;font-size:10px}.rental-utility-btn b.badge{transform:none}.rental-utility-btn b.badge:not(.show){display:none}@media(max-width:600px){.rental-utilities{justify-content:stretch;width:calc(100% - 28px);margin-top:-45px}.rental-utility-btn{flex:1;justify-content:center}}
+:root{
+  --bg:#08090b;--surface:#101216;--surface2:#15171c;--line:rgba(255,255,255,.10);
+  --text:#f4f4f2;--muted:#92959e;--accent:#b7ff45;--accent2:#72e6ff;
+  --max:1240px;--ease:cubic-bezier(.22,1,.36,1)
+}
+html{scroll-behavior:auto}
+body{background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;overflow-x:hidden}
+body.no-scroll{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.container{width:min(var(--max),calc(100% - 48px));margin:auto}
+.noise{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+.site-header{position:fixed;top:0;left:0;right:0;z-index:100;transition:.4s var(--ease);background:linear-gradient(to bottom,rgba(8,9,11,.5),transparent)}
+.site-header.scrolled{background:rgba(8,9,11,.78);backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
+.nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:30px}
+.brand{display:flex;align-items:center;gap:11px;font:700 14px "Space Grotesk";letter-spacing:.03em;white-space:nowrap}
+.brand-mark{display:grid;place-items:center;width:31px;height:31px;border:1px solid rgba(255,255,255,.35);border-radius:50%;font-size:15px;transition:.35s var(--ease)}
+.brand:hover .brand-mark{border-color:var(--accent);color:var(--accent);transform:rotate(-14deg)}
+.nav-links{display:flex;gap:30px;margin-left:auto}
+.nav-links a{position:relative;font-size:13px;color:#a7a9af;padding-bottom:5px;transition:color .25s}
+.nav-links a span{position:relative}
+.nav-links a:after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:#fff;transition:right .35s var(--ease)}
+.nav-links a:hover,.nav-links a.active{color:#fff}
+.nav-links a:hover:after,.nav-links a.active:after{right:0}
+.nav-links a.active:after{background:var(--accent)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.icon-btn,.cart-btn,.login-btn{height:40px;border:1px solid var(--line);background:rgba(255,255,255,.035);border-radius:100px;transition:.3s var(--ease)}
+.icon-btn{width:40px;font-size:23px;display:grid;place-items:center;position:relative}
+.icon-btn:hover,.cart-btn:hover{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.07);transform:translateY(-2px)}
+.badge{position:absolute;top:-4px;right:-4px;background:var(--accent);color:#0a0b08;min-width:16px;height:16px;padding:0 3px;display:grid;place-items:center;border-radius:50%;font:700 9px "Space Grotesk";transform:scale(0);transition:transform .3s var(--ease)}
+.badge.show{transform:scale(1)}
+.cart-btn{padding:0 14px;display:flex;gap:9px;align-items:center;font-size:12px}
+.cart-btn b{background:var(--accent);color:#0a0b08;width:19px;height:19px;display:grid;place-items:center;border-radius:50%;font-size:10px;transition:.3s var(--ease)}
+.login-btn{padding:0 17px;font-size:12px;background:#f4f4f2;color:#090a0c;font-weight:700}
+.login-btn:hover{background:var(--accent);transform:translateY(-2px);box-shadow:0 10px 30px rgba(183,255,69,.18)}
+.account-menu{position:relative}.account-toggle{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px 0 5px;border:1px solid var(--line);border-radius:100px;background:#f4f4f2;color:#090a0c;font:700 12px inherit;cursor:pointer;transition:.3s var(--ease)}.account-toggle:hover{background:var(--accent);transform:translateY(-2px)}.account-avatar{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#101216;color:var(--accent);font-size:12px}.account-name{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.account-chevron{width:7px;height:7px;margin:0 2px 3px 1px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;font-size:0;transform:rotate(45deg);flex:0 0 7px}.account-dropdown{position:absolute;z-index:20;top:calc(100% + 12px);right:0;width:230px;padding:8px;border:1px solid var(--line);border-radius:10px;background:#101216;box-shadow:0 18px 45px rgba(0,0,0,.35);opacity:0;pointer-events:none;transform:translateY(-6px);transition:.2s ease}.account-dropdown.open{opacity:1;pointer-events:auto;transform:translateY(0)}.account-dropdown-user{display:flex;flex-direction:column;gap:4px;padding:12px;color:#fff}.account-dropdown-user small{overflow:hidden;color:#8e949c;text-overflow:ellipsis;white-space:nowrap}.account-dropdown a{display:flex;align-items:center;justify-content:space-between;padding:11px 12px;border-radius:6px;color:#d9dce0;font-size:12px;text-decoration:none}.account-dropdown a:hover{background:rgba(183,255,42,.1);color:var(--accent)}.account-dropdown .account-logout{border-top:1px solid var(--line);margin-top:4px;color:#ff9d9d}
+.menu-toggle{display:none;background:none;width:40px}
+.menu-toggle span{display:block;height:1px;background:#fff;margin:6px 0;transition:.3s var(--ease)}
+.search-panel{position:absolute;left:0;right:0;top:82px;background:rgba(10,11,13,.96);border-bottom:1px solid var(--line);transform:translateY(-130%);opacity:0;pointer-events:none;transition:transform .45s var(--ease),opacity .25s ease}
+.search-panel.open{transform:translateY(0);opacity:1;pointer-events:auto}
+.search-inner{height:85px;display:flex;align-items:center;gap:15px}
+.search-inner input{flex:1;background:none;border:0;outline:0;color:#fff;font:500 25px "Space Grotesk"}
+.search-inner button{background:none;color:var(--muted);font-size:12px}
+
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line);isolation:isolate;background:#08090b}
+.hero:before{content:"";position:absolute;z-index:0;inset:-35%;pointer-events:none;background:conic-gradient(from 80deg at 52% 48%,transparent 0 13%,rgba(255,50,155,.14) 18%,transparent 25% 39%,rgba(48,240,255,.16) 46%,transparent 54% 68%,rgba(183,255,69,.12) 75%,transparent 84%);filter:blur(24px);opacity:.8;animation:hero-rgb-orbit 18s linear infinite}
+.hero:after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:radial-gradient(ellipse at 55% 48%,transparent 0 23%,rgba(8,9,11,.2) 48%,rgba(8,9,11,.9) 100%),repeating-linear-gradient(0deg,transparent 0 5px,rgba(114,230,255,.025) 6px,transparent 7px);mix-blend-mode:screen;opacity:.5;animation:hero-scan 7s linear infinite}
+.hero-grid{position:absolute;inset:0;opacity:.18;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:70px 70px;mask-image:linear-gradient(to bottom,black,transparent 80%)}
+.hero-grid:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 55% 48%,transparent 0,rgba(8,9,11,.3) 38%,var(--bg) 82%)}
+.hero-grid:before{content:"";position:absolute;width:58vw;height:58vw;min-width:420px;min-height:420px;max-width:900px;max-height:900px;left:29%;top:7%;border:1px solid rgba(114,230,255,.12);border-radius:50%;box-shadow:0 0 0 28px rgba(255,50,155,.035),0 0 0 58px rgba(183,255,69,.025),inset 0 0 90px rgba(114,230,255,.06);transform:rotate(-24deg) scaleY(.42);animation:hero-interference 11s ease-in-out infinite}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.15;animation:float 8s ease-in-out infinite}
+.orb-one{width:450px;height:450px;background:var(--accent2);right:8%;top:20%}
+.orb-two{width:300px;height:300px;background:#8c5cff;left:20%;bottom:-15%;animation-delay:-3s}
+.hero-content{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:50px;padding-top:70px}
+.eyebrow,.section-kicker{font:600 10px "Space Grotesk";letter-spacing:.18em;color:#a5a8ae}
+.eyebrow{display:flex;align-items:center;gap:9px;margin-bottom:24px}
+.pulse-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 15px var(--accent)}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif}
+h1{font-size:clamp(52px,6.3vw,92px);line-height:.96;letter-spacing:-.065em;font-weight:600;max-width:900px}
+h1 em,h2 em{font-style:normal;color:#8d9097}
+.hero-subtitle{max-width:550px;color:var(--muted);font-size:15px;line-height:1.75;margin:28px 0}
+.hero-ctas{position:relative;z-index:3;display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:24px;height:52px;padding:0 20px;border-radius:4px;font-size:12px;font-weight:700;transition:.35s var(--ease)}
+.btn span{font-size:18px;transition:.35s}
+.btn:hover span{transform:translate(4px,-4px)}
+.btn-primary{background:var(--accent);color:#090b08}.btn-primary:hover{box-shadow:0 10px 40px rgba(183,255,69,.18);transform:translateY(-2px)}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:#d9d9d7}.btn-ghost:hover{background:#fff;color:#08090b}
+.hero-trust{display:flex;align-items:center;gap:13px;margin-top:35px}
+.avatar-stack{display:flex}
+.avatar-stack span{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;border:2px solid var(--bg);margin-left:-6px;background:#262a30;font:600 9px "Space Grotesk"}
+.avatar-stack span:first-child{margin-left:0}.avatar-stack span:last-child{background:var(--accent);color:#111}
+.hero-trust strong{display:block;font-size:12px}.hero-trust small{display:block;color:#777b84;font-size:10px;margin-top:2px}
+.hero-visual{height:610px;position:relative;display:flex;align-items:center;justify-content:center}
+.visual-glow{position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(183,255,69,.15),transparent 65%);filter:blur(20px)}
+.hero-card{position:absolute;border:1px solid rgba(255,255,255,.14);background:rgba(18,20,24,.75);backdrop-filter:blur(15px);border-radius:10px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.4)}
+.card-main{width:370px;transform:rotate(3deg);z-index:2}
+.card-back{width:230px;height:300px;right:2%;top:8%;transform:rotate(12deg);padding:20px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,#20232a,#0c0d0f)}
+.card-back strong{font-size:29px;line-height:.9;font-family:"Space Grotesk";letter-spacing:-.05em}
+.mini-label{font-size:8px;color:#8e929b;letter-spacing:.2em}
+.card-image{height:410px;position:relative;overflow:hidden}
+.game-image{background:linear-gradient(150deg,#172226,#182d24 45%,#101317)}
+.game-art{position:absolute;inset:0;background:radial-gradient(circle at 65% 25%,rgba(255,232,156,.8) 0 2%,transparent 13%),linear-gradient(170deg,transparent 40%,rgba(7,9,9,.8) 41%),linear-gradient(160deg,#273e3d,#0d1719)}
+.game-sun{position:absolute;width:95px;height:95px;border-radius:50%;background:#d6b873;right:55px;top:70px;filter:blur(1px)}
+.game-mountain{position:absolute;bottom:65px;width:0;height:0;border-left:130px solid transparent;border-right:130px solid transparent;border-bottom:230px solid #152122}
+.m1{left:20px}.m2{right:-70px;border-bottom-color:#0c1516}
+.game-character{position:absolute;bottom:70px;left:47%;font-size:85px;transform:rotate(25deg);color:#202c27;text-shadow:20px 15px 0 #0a1010}
+.image-badge,.product-badge{position:absolute;z-index:3;top:15px;left:15px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.28);backdrop-filter:blur(10px);padding:6px 8px;border-radius:3px;font-size:8px;letter-spacing:.14em}
+.hero-product-info{padding:18px 20px;display:flex;justify-content:space-between;align-items:end}
+.hero-product-info small{font-size:8px;color:#70757e;letter-spacing:.13em}.hero-product-info h3{font-size:19px;margin-top:5px}
+.hero-product-info>strong{font:600 19px "Space Grotesk"}.hero-product-info>strong span{font:400 9px "DM Sans";color:#777}
+.floating-chip{position:absolute;z-index:4;border:1px solid rgba(255,255,255,.16);background:rgba(18,20,24,.8);backdrop-filter:blur(12px);border-radius:100px;padding:10px 14px;font-size:10px;box-shadow:0 15px 30px rgba(0,0,0,.25)}
+.chip-one{left:0;bottom:23%;animation:float 5s ease-in-out infinite}.chip-two{right:0;bottom:34%;animation:float 5s 1s ease-in-out infinite}
+.scroll-cue{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);font:9px "Space Grotesk";letter-spacing:.18em;color:#6d7179;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.scroll-cue span{display:block;width:28px;height:1px;background:#575b62}
+@keyframes hero-rgb-orbit{to{transform:rotate(360deg)}}
+@keyframes hero-interference{0%,100%{transform:rotate(-24deg) scaleY(.42) translateX(0)}50%{transform:rotate(24deg) scaleY(.55) translateX(3%)}}
+@keyframes hero-scan{0%{background-position:0 -20px,0 0}100%{background-position:0 120px,0 0}}
+@media (prefers-reduced-motion:reduce){.hero:before,.hero:after,.hero-grid:before{animation:none}}
+
+.marquee{overflow:hidden;border-bottom:1px solid var(--line);border-top:1px solid var(--line);padding:16px 0}
+.marquee-track{width:max-content;display:flex;align-items:center;animation:marquee 14s linear infinite;color:#747881;font:600 11px "Space Grotesk";letter-spacing:.2em;will-change:transform}
+.marquee-group{display:flex;align-items:center;gap:28px;white-space:nowrap}
+.marquee-track b{color:var(--accent);font-size:12px}
+
+.section{padding:125px 0}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:50px}
+.section-heading h2{font-size:clamp(38px,4.6vw,64px);letter-spacing:-.055em;line-height:1;margin-top:12px}
+.section-heading>p{color:#7d818a;font-size:13px;line-height:1.7;text-align:right}
+.category-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.category-card{min-height:650px;position:relative;border:1px solid var(--line);background:#101216;border-radius:5px;overflow:hidden;padding:25px;display:flex;flex-direction:column;justify-content:space-between;transition:.6s var(--ease)}
+.category-card:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(5,6,8,.96),transparent 62%)}
+.category-card:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.25)}
+.category-top{position:relative;z-index:3;display:flex;justify-content:space-between;color:#858a93;font:10px "Space Grotesk";letter-spacing:.15em}
+.category-art{position:absolute;inset:0;overflow:hidden;transition:.7s var(--ease)}
+.category-card:hover .category-art{transform:scale(1.04)}
+.category-game-art{background:radial-gradient(circle at 75% 28%,rgba(115,238,255,.4),transparent 25%),linear-gradient(140deg,#111b20,#0b0d10 65%)}
+.console-shape{position:absolute;width:310px;height:180px;border:2px solid rgba(115,238,255,.35);border-radius:35px;right:12%;top:27%;transform:rotate(-17deg);box-shadow:0 0 80px rgba(115,238,255,.12),inset 0 0 40px rgba(115,238,255,.08)}
+.controller-shape{position:absolute;width:230px;height:100px;background:#171c20;border-radius:50px;right:23%;top:37%;transform:rotate(-17deg);box-shadow:0 30px 80px #000}
+.controller-shape:before,.controller-shape:after{content:"";position:absolute;width:32px;height:32px;border:5px solid #252d31;border-radius:50%;top:30px}.controller-shape:before{left:35px}.controller-shape:after{right:35px}
+.pixel-dot{position:absolute;width:5px;height:5px;background:var(--accent2);box-shadow:0 0 18px var(--accent2);animation:blink 2s infinite}.p1{top:25%;right:19%}.p2{top:42%;right:12%;animation-delay:.5s}.p3{top:18%;right:34%;animation-delay:1s}
+.category-fashion-art{background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.12),transparent 24%),linear-gradient(135deg,#26231f,#111214 65%)}
+.fashion-figure{position:absolute;width:220px;height:480px;left:50%;top:20%;transform:translateX(-50%);background:linear-gradient(110deg,#4e493f,#181817 58%,#37342e);clip-path:polygon(31% 0,69% 0,74% 18%,90% 28%,79% 44%,76% 100%,24% 100%,21% 44%,10% 28%,26% 18%);box-shadow:20px 20px 80px rgba(0,0,0,.6)}
+.fashion-halo{position:absolute;width:350px;height:350px;border:1px solid rgba(255,255,255,.12);border-radius:50%;left:50%;top:29%;transform:translateX(-50%);box-shadow:0 0 100px rgba(255,255,255,.05)}
+.fashion-label{position:absolute;right:14%;top:27%;font:700 10px/1.1 "Space Grotesk";letter-spacing:.15em;color:#888}
+.category-content{position:relative;z-index:3;max-width:560px}
+.category-tag{font-size:8px;color:#92969d;letter-spacing:.18em}
+.category-content h3{font-size:52px;letter-spacing:-.06em;margin:8px 0}
+.category-content p{color:#858991;max-width:470px;font-size:13px;line-height:1.7;margin-bottom:20px}
+.category-link{font:600 11px "Space Grotesk";display:inline-flex;gap:14px;align-items:center}.category-link b{font-size:16px;transition:.3s}.category-card:hover .category-link b{transform:translate(5px,-4px)}
+
+.filter-row{display:flex;gap:8px;margin-bottom:28px}.filter{padding:9px 15px;background:transparent;border:1px solid var(--line);border-radius:100px;color:#858992;font-size:11px;transition:.25s}.filter:hover,.filter.active{background:#fff;color:#0a0b0d;border-color:#fff}
+.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.featured-group{margin-top:34px}.featured-group:first-child{margin-top:0}.featured-group-title{margin:0 0 16px;font:700 24px/1 "Space Grotesk";color:#fff}.featured-group-title:before{content:"/ ";color:#b7ff2a}
+.product-card{border:1px solid var(--line);background:#101216;border-radius:5px;overflow:hidden;transition:.5s var(--ease)}
+.product-card:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.24);box-shadow:0 25px 70px rgba(0,0,0,.25)}
+.product-card.game-card:hover{border-color:var(--accent);box-shadow:0 18px 55px rgba(0,0,0,.42),0 0 0 1px rgba(183,255,69,.18),0 0 28px rgba(183,255,69,.12)}
+.product-media{height:350px;position:relative;overflow:hidden;transition:transform .5s var(--ease)}
+.game-card:hover .product-media{transform:scale(1.025)}
+.product-card.fashion-card:hover{border-color:#b78cff;box-shadow:0 18px 55px rgba(0,0,0,.42),0 0 0 1px rgba(183,140,255,.2),0 0 28px rgba(183,140,255,.16)}
+.fashion-card:hover .product-media{transform:scale(1.025)}
+.product-media:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,9,11,.45),transparent 45%)}
+.cyberpunk{background:linear-gradient(135deg,#181e27,#46232e 50%,#e35b36);}.gta{background:linear-gradient(145deg,#efb84d,#d75b38 45%,#283f68)}.fc{background:linear-gradient(135deg,#101518,#263f45 50%,#6b8f72)}
+.mock-art{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-8deg);text-shadow:0 8px 30px rgba(0,0,0,.4)}.mock-art b{font:700 90px "Space Grotesk";letter-spacing:-.1em}.mock-art span{font:600 9px "Space Grotesk";letter-spacing:.35em}
+.cyberpunk .mock-art b{color:#ff8058}.gta .mock-art b{color:#f8efc0}.fc .mock-art b{color:#aeeeff}
+.suit{background:linear-gradient(145deg,#d4c7b4,#5e5b5a 50%,#17191b)}.varsity{background:linear-gradient(145deg,#c3a37c,#27303c 45%,#11151b)}.street{background:linear-gradient(145deg,#8e8b81,#343535 50%,#101214)}
+.fashion-mock{position:absolute;left:50%;top:10%;transform:translateX(-50%);height:90%;width:55%;background:#17191c;clip-path:polygon(30% 0,70% 0,76% 20%,91% 28%,79% 46%,74% 100%,26% 100%,21% 46%,9% 28%,24% 20%);box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.suit-mock{background:linear-gradient(100deg,#24282b,#0b0c0d 55%,#33383b)}.varsity-mock{background:linear-gradient(100deg,#202936,#111722 50%,#384657)}.street-mock{background:linear-gradient(100deg,#1b1d1f,#44413b 50%,#181a1d)}
+.varsity-mock:after{content:"TCG";position:absolute;top:38%;left:50%;transform:translateX(-50%);font:700 38px "Space Grotesk";color:#d4d7dc}
+.heart{position:absolute;z-index:4;right:14px;top:14px;width:35px;height:35px;border-radius:50%;background:rgba(8,9,11,.35);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);font-size:19px;transition:transform .25s var(--ease),color .25s var(--ease),background .25s var(--ease),border-color .25s var(--ease),box-shadow .25s var(--ease)}.heart:hover{color:var(--accent);background:rgba(183,255,69,.12);border-color:var(--accent);box-shadow:0 0 18px rgba(183,255,69,.28);transform:translateY(-2px) scale(1.08)}.heart.liked{color:#ff7373;background:#fff}.heart.liked:hover{color:var(--accent);background:rgba(183,255,69,.12);border-color:var(--accent)}
+.product-info{padding:18px}.product-info>div:first-child{display:flex;justify-content:space-between;color:#737781;font:8px "Space Grotesk";letter-spacing:.1em}.product-info h3{font-size:19px;margin:10px 0 6px}.product-info p{color:#777b83;font-size:11px;line-height:1.6;min-height:35px}.product-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:17px;padding-top:14px;border-top:1px solid var(--line)}.product-bottom strong{font:600 14px "Space Grotesk"}.product-bottom i{font:400 9px "DM Sans";color:#737780}.rent-btn{background:transparent;font:600 10px "Space Grotesk";transition:.25s}.rent-btn:hover{color:var(--accent);transform:translateX(3px)}.text-link{font:600 11px "Space Grotesk";border-bottom:1px solid #777;padding-bottom:5px}.text-link span{margin-left:15px}
+
+.how{background:#0b0c0f;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:1fr 35px 1fr 35px 1fr 35px 1fr;align-items:center}.step{position:relative}.step>span{font:10px "Space Grotesk";color:#5f636a}.step-icon{width:50px;height:50px;display:grid;place-items:center;border:1px solid var(--line);margin:23px 0 20px;border-radius:50%;font-size:18px}.step h3{font-size:18px;margin-bottom:9px}.step p{font-size:11px;line-height:1.65;color:#72767e;max-width:180px}.step-line{height:1px;background:var(--line);position:relative}.step-line:after{content:"→";position:absolute;right:-4px;top:-8px;color:#666b73;font-size:12px}
+
+.why-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:100px;align-items:center}.why-copy h2{font-size:clamp(43px,5vw,70px);letter-spacing:-.06em;line-height:.98;margin:15px 0 25px}.why-copy>p{max-width:500px;color:#7d8189;line-height:1.8;font-size:13px;margin-bottom:28px}.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}.why-card{background:var(--bg);padding:30px;min-height:190px}.why-card>span{font:9px "Space Grotesk";color:#60646c}.why-card>b{display:block;font-size:25px;margin:25px 0 13px;color:var(--accent)}.why-card h3{font-size:16px;margin-bottom:7px}.why-card p{color:#6e727a;font-size:10px;line-height:1.6}
+
+.cta-section{min-height:650px;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;background:radial-gradient(circle at center,#202522 0,#0d0f0e 42%,#08090b 75%);border-top:1px solid var(--line)}
+.cta-section:before{content:"";position:absolute;width:700px;height:700px;border:1px solid rgba(183,255,69,.12);border-radius:50%;box-shadow:0 0 120px rgba(183,255,69,.07),inset 0 0 120px rgba(183,255,69,.04)}
+.cta-section:after{content:"";position:absolute;width:450px;height:450px;border:1px solid rgba(255,255,255,.07);border-radius:50%}
+.cta-content{position:relative;z-index:2}.cta-content h2{font-size:clamp(48px,6.5vw,86px);letter-spacing:-.065em;line-height:.95;margin:20px 0}.cta-content p{color:#858991;font-size:14px;margin-bottom:28px}.btn-light{background:#f3f3ef;color:#0a0b0d}.btn-light:hover{transform:translateY(-2px);box-shadow:0 20px 50px rgba(255,255,255,.12)}
+
+footer{border-top:1px solid var(--line);background:#070809}.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:50px;padding:70px 0}.footer-brand p{color:#686c74;font-size:11px;line-height:1.8;margin-top:20px}.footer-column{display:flex;flex-direction:column;gap:11px}.footer-column h4{font:600 10px "Space Grotesk";letter-spacing:.12em;color:#aaaeb5;margin-bottom:8px}.footer-column a{font-size:11px;color:#686c74;transition:.2s}.footer-column a:hover{color:#fff}.footer-bottom{border-top:1px solid var(--line);padding:18px 0;display:flex;justify-content:space-between;color:#4f535a;font-size:9px}
+
+.toast{position:fixed;right:22px;bottom:22px;z-index:100;display:flex;align-items:center;gap:12px;padding:13px 16px;background:#171a1d;border:1px solid rgba(255,255,255,.16);border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.4);transform:translateY(150%);transition:.45s var(--ease)}.toast.show{transform:translateY(0)}.toast>span{width:28px;height:28px;display:grid;place-items:center;background:var(--accent);color:#111;border-radius:50%;font-weight:700}.toast strong{display:block;font-size:11px}.toast small{display:block;color:#777b83;font-size:9px;margin-top:3px}
+
+.overlay{position:fixed;inset:0;background:rgba(4,5,6,.65);backdrop-filter:blur(2px);z-index:100;opacity:0;pointer-events:none;transition:opacity .4s var(--ease)}
+.overlay.show{opacity:1;pointer-events:auto}
+
+.drawer{position:fixed;top:0;right:0;height:100vh;width:400px;max-width:92vw;background:#101216;border-left:1px solid var(--line);z-index:110;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .5s var(--ease);box-shadow:-30px 0 80px rgba(0,0,0,.4)}
+.drawer.open{transform:translateX(0)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:26px 24px;border-bottom:1px solid var(--line)}
+.drawer-head h3{font:600 15px "Space Grotesk"}
+.drawer-head span{color:var(--muted);font-weight:400;font-size:12px;margin-left:4px}
+.drawer-close,.modal-close{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:transparent;display:grid;place-items:center;transition:.25s var(--ease);flex-shrink:0}
+.drawer-close:hover,.modal-close:hover{border-color:#fff;transform:rotate(90deg)}
+.drawer-body{flex:1;overflow-y:auto;padding:8px 24px}
+.drawer-empty{color:var(--muted);font-size:13px;padding:60px 0;text-align:center}
+.drawer-item{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.drawer-item:last-child{border-bottom:0}
+.drawer-item-info{flex:1;display:flex;flex-direction:column;gap:4px}
+.drawer-item-info h4{font:600 13px "Space Grotesk"}
+.drawer-item-info span{color:var(--muted);font-size:11px}
+.drawer-item-remove{color:#ff7373;font-size:11px;text-decoration:underline;margin-top:4px;cursor:pointer;width:fit-content}
+.cart-item{align-items:center}
+.cart-item .drawer-item-info{min-width:0}
+.cart-item .drawer-item-info h4{overflow-wrap:anywhere;line-height:1.5}
+.cart-item .drawer-item-remove{background:transparent;padding:4px 0}
+.cart-item-actions{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex-shrink:0}
+.cart-quantity{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--surface2);overflow:hidden}
+.cart-quantity button{width:34px;height:36px;background:transparent;font-size:19px;transition:background .2s,color .2s}
+.cart-quantity button:hover:not(:disabled){background:rgba(183,255,69,.12);color:var(--accent)}
+.cart-quantity button:disabled{opacity:.3;cursor:default}
+.cart-quantity button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.cart-quantity-value{min-width:30px;padding:0 4px;text-align:center;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.cart-item-subtotal{font-size:12px;color:var(--accent);font-variant-numeric:tabular-nums}
+.cart-day-label{font-size:10px;color:var(--muted)}
+.cart-pricing-note{font-size:11px;color:var(--muted);line-height:1.6;margin:-4px 0 14px}
+.game-plan-modal .game-plan-dialog{width:960px;max-width:calc(100vw - 48px);padding:44px 36px 32px;border:1px solid rgba(255,255,255,.14);border-radius:26px;max-height:calc(100dvh - 64px);overflow-y:auto;overscroll-behavior:contain;background:radial-gradient(ellipse at top right,rgba(114,230,255,.055),transparent 50%),radial-gradient(ellipse at bottom left,rgba(183,255,69,.045),transparent 55%),#101316;box-shadow:0 32px 100px rgba(0,0,0,.55),inset 0 1px rgba(255,255,255,.035)}
+.game-plan-dialog h3{font:600 clamp(26px,4vw,38px)/1.2 "Space Grotesk";margin:14px 38px 12px 0;letter-spacing:-.035em;overflow-wrap:anywhere}
+.game-plan-intro{color:#a5abb2;font-size:14px;line-height:1.75;margin-bottom:30px;max-width:600px}
+.game-plan-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
+.game-plan-card{position:relative;isolation:isolate;overflow:hidden;text-align:left;display:flex;flex-direction:column;gap:10px;min-width:0;padding:24px 18px 34px;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:linear-gradient(150deg,rgba(255,255,255,.045),rgba(255,255,255,.015));transition:transform .25s var(--ease),border-color .25s,background .25s,box-shadow .25s}
+.game-plan-card:hover{transform:translateY(-5px);border-color:rgba(114,230,255,.45);box-shadow:0 14px 28px rgba(0,0,0,.2)}
+.game-plan-card.is-recommended{border-color:rgba(183,255,69,.32);background:linear-gradient(155deg,rgba(183,255,69,.065),rgba(255,255,255,.015))}
+.game-plan-card.is-selected{border-color:var(--accent);background:linear-gradient(155deg,rgba(183,255,69,.12),rgba(114,230,255,.025));box-shadow:0 0 0 1px rgba(183,255,69,.16),0 14px 34px rgba(0,0,0,.2)}
+.game-plan-badge{font-size:11px;line-height:1.4;min-height:20px;color:#aab0b8}
+.is-recommended .game-plan-badge{color:var(--accent)}
+.game-plan-days{display:flex;align-items:baseline;gap:7px;white-space:nowrap;font:600 46px/1.15 "Space Grotesk";letter-spacing:-.04em;margin:12px 0 14px}
+.game-plan-days small{font:400 13px "DM Sans";letter-spacing:0;color:#a5abb2}
+.game-plan-card .game-plan-price{font:600 clamp(18px,2.1vw,23px)/1.3 "Space Grotesk";letter-spacing:-.04em;white-space:nowrap;overflow-wrap:normal;font-variant-numeric:tabular-nums}
+.game-plan-original{min-height:18px;font-size:12px;color:#969da6;white-space:nowrap;font-variant-numeric:tabular-nums}
+.game-plan-saving{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:auto;padding-top:16px;border-top:1px solid rgba(255,255,255,.08);font-size:11px;color:#aab2ba;line-height:1.6;min-height:88px}
+.game-plan-saving-amount{display:inline-block;white-space:nowrap;color:#d9e6cd;font-variant-numeric:tabular-nums}
+.game-plan-discount{display:inline-flex;padding:3px 9px;border-radius:7px;background:rgba(183,255,69,.1);color:var(--accent);font-size:12px;font-weight:600;line-height:1.5}
+.game-plan-flexible{padding-top:4px;max-width:100%}
+.game-plan-check{position:absolute;bottom:12px;right:14px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#10150a;font-size:12px;opacity:0;transform:scale(.4);transition:opacity .2s,transform .25s}
+.is-selected .game-plan-check{opacity:1;transform:scale(1)}
+.game-plan-summary{font-size:13px;color:#b0b8c0;line-height:1.75;min-height:48px;margin:24px 0 18px;padding:14px 16px;border:1px solid rgba(255,255,255,.06);border-radius:12px;background:rgba(255,255,255,.025)}
+.game-plan-dialog>.btn{width:100%;min-height:54px;border-radius:12px;justify-content:center;gap:16px}
+.game-plan-dialog>.btn:disabled{opacity:.4;cursor:default;transform:none}
+.game-plan-card:focus-visible,.game-history-filters button:focus-visible,.game-renew-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.game-library-link{display:block;margin-top:20px;color:var(--accent);font-size:13px;text-align:center}
+.account-games{padding:72px 0 100px;scroll-margin-top:150px;border-top:1px solid rgba(255,255,255,.07)}
+.account-games .account-library-eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0 0 24px;padding:9px 14px;border:1px solid rgba(183,255,69,.12);border-radius:100px;background:rgba(183,255,69,.035);color:#c0c8b9;font-size:10px;letter-spacing:.17em;line-height:1.5}
+.account-games .account-library-eyebrow span{width:6px;height:6px;margin:0;background:var(--accent);box-shadow:0 0 12px rgba(183,255,69,.3)}
+.account-games-heading{display:flex;align-items:center;justify-content:space-between;gap:32px;margin:0 0 44px;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.07)}
+.account-games-heading h2{font:600 clamp(26px,4vw,40px) "Space Grotesk";margin-bottom:12px}
+.account-games-heading p{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;font-size:13px;color:var(--muted);line-height:1.7}
+.account-active-summary{display:inline-flex;align-items:center;gap:5px;color:#c4dfac}
+.account-library-description{color:#969fa8}
+.account-games h3{font:500 18px "Space Grotesk";margin-bottom:16px}
+.game-history-filters{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 30px}
+.game-history-filters button{min-height:44px;border:1px solid var(--line);border-radius:100px;background:rgba(255,255,255,.02);padding:10px 20px;color:#aeb5be;font-size:12px;transition:background .2s,color .2s,border-color .2s}
+.game-history-filters button:hover{border-color:rgba(183,255,69,.35);color:#e8eee2}
+.game-history-filters button.is-active{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.account-game-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.account-game-card{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:linear-gradient(160deg,#14191c,#101216);transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
+.account-game-card:hover{transform:translateY(-4px);border-color:rgba(114,230,255,.22);box-shadow:0 18px 36px rgba(0,0,0,.2)}
+.account-game-art{aspect-ratio:16/9;display:grid;place-items:center;background:linear-gradient(135deg,#242a26,#101216);color:var(--accent);font:600 30px "Space Grotesk"}
+.account-game-art img{width:100%;height:100%;object-fit:cover;min-height:0}
+.account-game-content{padding:22px}
+.game-rental-status{display:inline-block;font-size:10px;color:var(--muted);background:rgba(255,255,255,.05);padding:6px 9px;border-radius:100px}
+.game-rental-status.is-active{color:var(--accent);background:rgba(183,255,69,.08)}
+.game-rental-status.is-expired{color:#ff9696;background:rgba(255,115,115,.08)}
+.account-game-content h4{font:600 22px "Space Grotesk";margin:15px 0 6px;overflow-wrap:anywhere}
+.account-game-content>small{color:var(--muted);font-size:10px}
+.account-game-content dl{margin:20px 0;font-size:12px;display:grid;gap:10px}
+.account-game-content dl>div{display:flex;justify-content:space-between;gap:12px}
+.account-game-content dt{color:var(--muted)}
+.account-game-content dd{text-align:right}
+.game-time-remaining{font-size:12px;color:var(--muted);line-height:1.6;min-height:20px;margin-bottom:16px}
+.account-game-content .rental-btn{width:100%;justify-content:center}
+.game-history-empty{padding:60px 20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px}
+.account-games [hidden],.cart-pricing-note[hidden]{display:none!important}
+.game-card-rent{width:100%;padding:14px 18px;background:rgba(183,255,69,.07);color:var(--accent);border-top:1px solid var(--line);text-align:left}
+.game-page-cart{display:inline-flex;gap:10px;align-items:center}
+.game-page .game-hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:620px;margin-top:38px}
+.game-page .game-hero-actions .rental-btn{justify-content:space-between;min-height:60px;padding:16px 22px;font-size:14px;line-height:1.5;border-radius:14px;gap:14px}
+.game-page .game-hero-actions .rental-btn>span{font-size:20px;line-height:1;flex-shrink:0}
+.game-page .game-page-cart b{display:grid;place-items:center;min-width:26px;height:26px;padding:0 7px;background:rgba(183,255,69,.12);border:1px solid rgba(183,255,69,.16);border-radius:100px;color:var(--accent);font-size:12px;font-variant-numeric:tabular-nums}
+.game-hero-actions .rental-btn,.account-games .rental-btn,.game-history-filters button,.game-plan-dialog>.btn,.game-card-rent,.single-rental-actions .rent-btn[data-type="doremon_game"]{position:relative;isolation:isolate;overflow:hidden}
+.water-ripple{position:absolute!important;left:var(--ripple-x);top:var(--ripple-y);width:var(--ripple-size);height:var(--ripple-size);margin:0!important;padding:0!important;border:1px solid currentColor;border-radius:50%;background:radial-gradient(circle,transparent 50%,rgba(114,230,255,.09) 64%,rgba(183,255,69,.15) 68%,transparent 72%);color:inherit;opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.08);animation:game-water-ripple 950ms cubic-bezier(.16,.7,.3,1) forwards;z-index:2}
+.water-ripple:after{content:"";position:absolute;inset:15%;border:1px solid currentColor;border-radius:50%;opacity:.45}
+@keyframes game-water-ripple{0%{opacity:.48;transform:translate(-50%,-50%) scale(.08)}55%{opacity:.22}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+.account-library-eyebrow>span{position:relative}
+.account-library-eyebrow>span:after{content:"";position:absolute;inset:-4px;border:1px solid rgba(183,255,69,.45);border-radius:50%;animation:library-water-pulse 4s ease-out infinite}
+@keyframes library-water-pulse{0%,25%{opacity:0;transform:scale(.5)}40%{opacity:.6}85%,100%{opacity:0;transform:scale(1.9)}}
+@media(max-width:600px){.game-page .game-hero-actions{gap:12px;margin-top:28px}.game-page .game-hero-actions .rental-btn{font-size:12px;min-height:58px;padding:13px 14px;gap:8px}.game-page .game-hero-actions .rental-btn>span{font-size:17px}}
+@media(max-width:380px){.game-page .game-hero-actions{grid-template-columns:1fr}.game-page .game-hero-actions .rental-btn{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.water-ripple,.account-library-eyebrow>span:after{display:none;animation:none}}
+@media(max-width:900px){.account-game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.account-games-heading{align-items:flex-start;flex-direction:column}.game-plan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.game-plan-modal .game-plan-dialog{width:650px}.game-plan-card .game-plan-price{font-size:24px}}
+@media(max-width:600px){.game-plan-modal .game-plan-dialog{max-width:calc(100vw - 24px);max-height:calc(100dvh - 48px);padding:32px 18px 22px;border-radius:20px}.game-plan-grid{gap:12px}.game-plan-card{padding:18px 12px 32px;border-radius:14px}.game-plan-days{font-size:34px;margin:4px 0 8px;gap:5px}.game-plan-days small{font-size:12px}.game-plan-card .game-plan-price{font-size:19px}.game-plan-intro{font-size:13px;margin-bottom:22px}.game-plan-dialog h3{font-size:26px}.game-plan-badge{font-size:10px}.game-plan-saving{font-size:10px;gap:7px;min-height:86px;padding-top:12px}.game-plan-original{font-size:11px}.game-plan-summary{font-size:12px;padding:12px;margin:18px 0 14px}.account-game-grid{grid-template-columns:1fr}.account-games{padding-top:48px;padding-bottom:64px}.account-games-heading{gap:22px;margin-bottom:30px;padding-bottom:26px}.game-history-filters{gap:8px}.game-history-filters button{padding:10px 14px}}
+@media(max-width:360px){.game-plan-grid{grid-template-columns:1fr}.game-plan-card{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}.game-plan-badge{grid-column:1/-1}.game-plan-days{grid-row:2/4;align-self:center}.game-plan-saving{grid-column:1/-1;min-height:0;flex-direction:row;align-items:center}.game-plan-card .game-plan-price{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.game-plan-modal,.game-plan-dialog,.game-plan-card,.game-plan-check,.account-game-card{transition:none!important;animation:none!important}.game-plan-card:hover,.account-game-card:hover{transform:none}}
+.drawer-foot{padding:22px 24px;border-top:1px solid var(--line)}
+.drawer-total{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-size:13px;color:var(--muted)}
+.drawer-total strong{color:#fff;font:600 16px "Space Grotesk"}
+.drawer-checkout{width:100%}
+
+.modal{position:fixed;inset:0;z-index:120;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .35s var(--ease)}
+.modal.open{opacity:1;pointer-events:auto}
+.modal-card{width:400px;max-width:calc(100vw - 30px);background:#101216;border:1px solid var(--line);border-radius:8px;padding:70px 30px 30px;position:relative;transform:translateY(20px) scale(.97);transition:transform .4s var(--ease)}
+.modal.open .modal-card{transform:translateY(0) scale(1)}
+.download-modal{position:fixed;inset:0;z-index:125;display:grid;place-items:center;overflow:hidden;background:rgba(3,4,5,.72);opacity:0;pointer-events:none;transition:opacity .35s var(--ease)}.download-modal.open{opacity:1;pointer-events:auto}.download-card{position:relative;z-index:2;width:460px;max-width:calc(100vw - 30px);padding:42px 30px 30px;border:1px solid rgba(183,255,69,.38);border-radius:18px;background:linear-gradient(145deg,rgba(18,22,25,.96),rgba(7,9,11,.96));box-shadow:0 0 0 1px rgba(183,255,69,.08),0 30px 100px rgba(0,0,0,.7),0 0 80px rgba(183,255,69,.12);transform:scale(.88) rotate(-2deg);transition:transform .5s cubic-bezier(.2,1.4,.4,1)}.download-modal.open .download-card{transform:scale(1) rotate(0)}.download-card h3{margin:10px 0 8px;font:700 28px/1.05 "Space Grotesk"}.download-card p{margin:0 0 22px;color:#9da2aa;font-size:13px;line-height:1.6}.game-download-item{position:relative;display:flex;align-items:center;gap:12px;min-height:64px;margin-top:10px;padding:10px 12px;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:rgba(255,255,255,.045);color:#fff;text-decoration:none;overflow:hidden;transition:transform .25s,border-color .25s,background .25s}.game-download-item:hover{transform:translateX(5px);border-color:var(--accent);background:rgba(183,255,69,.09)}.game-download-item strong,.game-download-item small{display:block}.game-download-item strong{font:600 13px "Space Grotesk"}.game-download-item small{margin-top:4px;color:#858b93;font-size:10px}.game-download-item b{margin-left:auto;color:var(--accent);font:700 11px "Space Grotesk";white-space:nowrap}.game-download-orbit{position:relative;display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border:1px solid var(--accent);border-radius:50%;color:var(--accent);font-size:19px;box-shadow:0 0 14px rgba(183,255,69,.25);animation:download-orbit 2.4s linear infinite}.game-download-orbit:before,.game-download-orbit:after{content:"";position:absolute;border:1px solid rgba(183,255,69,.45);border-radius:50%;inset:-5px;transform:rotate(45deg)}.game-download-orbit:after{inset:-9px;transform:rotate(-45deg);opacity:.5}.download-vortex{position:absolute;z-index:1;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,#010202 0 12%,transparent 13%),conic-gradient(from 20deg,rgba(183,255,69,.45),transparent 18%,rgba(88,255,211,.2),transparent 42%,rgba(183,255,69,.35),transparent 68%,rgba(183,255,69,.3));filter:blur(1px);box-shadow:0 0 45px rgba(183,255,69,.18),inset 0 0 80px #000;animation:black-hole-spin 8s linear infinite}.download-vortex:before,.download-vortex:after{content:"";position:absolute;inset:22px;border:1px solid rgba(183,255,69,.35);border-radius:50%;transform:rotate(28deg) scaleY(.42);animation:black-hole-wobble 2.8s ease-in-out infinite}.download-vortex:after{inset:55px;transform:rotate(-35deg) scaleY(.5);animation-delay:-1.1s}.download-vortex span{position:absolute;inset:15%;border:1px dashed rgba(255,255,255,.2);border-radius:50%;animation:black-hole-spin 5s linear infinite reverse}.download-vortex span:nth-child(2){inset:28%;animation-duration:3.5s}.download-vortex span:nth-child(3){inset:40%;animation-duration:2.5s}@keyframes black-hole-spin{to{transform:rotate(360deg)}}@keyframes black-hole-wobble{0%,100%{transform:rotate(28deg) scaleY(.42)}50%{transform:rotate(210deg) scaleY(.68)}}@keyframes download-orbit{to{transform:rotate(360deg)}}
+.modal-close{position:absolute;top:18px;right:18px;z-index:2}
+.modal-tabs{display:flex;gap:8px;margin-bottom:28px}
+.modal-tab{flex:1;min-width:0;padding:11px 8px;border-radius:100px;border:1px solid var(--line);background:transparent;color:var(--muted);font:600 11px "Space Grotesk";transition:.25s}
+.modal-tab.active{background:#fff;color:#0a0b0d;border-color:#fff}
+.modal-form{display:flex;flex-direction:column;gap:14px}
+.modal-form.hidden{display:none}
+.modal-form label{font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+.modal-form input,.modal-form textarea{height:42px;border-radius:4px;border:1px solid var(--line);background:#15171c;color:#fff;padding:0 12px;font:400 13px "DM Sans";transition:.25s;resize:vertical}.modal-form textarea{height:auto;padding-top:12px;line-height:1.5}
+.modal-form input:focus{outline:0;border-color:var(--accent)}
+.modal-form button{margin-top:6px}
+.modal-heading h3{margin:8px 0 6px;font:700 28px/1.1 "Space Grotesk"}.modal-heading p{margin:0 0 20px;color:var(--muted);font-size:13px}.checkout-summary{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px}.checkout-summary strong{color:#fff;font:700 20px "Space Grotesk"}.checkout-card{max-height:90vh;overflow:auto}
+
+body.has-custom-cursor,body.has-custom-cursor a,body.has-custom-cursor button,body.has-custom-cursor input{cursor:none}
+.cursor-dot{position:fixed;top:0;left:0;width:6px;height:6px;background:#fff;border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:opacity .3s,background .25s}
+.cursor-ring{position:fixed;top:0;left:0;width:34px;height:34px;border:1px solid rgba(255,255,255,.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .35s var(--ease),height .35s var(--ease),background .3s,border-color .3s,opacity .3s}
+.cursor-ripple{position:fixed;top:0;left:0;width:24px;height:24px;border:1px solid rgba(114,230,255,.7);border-radius:50%;pointer-events:none;z-index:9997;transform:translate(-50%,-50%) scale(.25);opacity:0;animation:cursor-ripple .8s var(--ease) forwards}
+.cursor-ripple:after{content:"";position:absolute;inset:5px;border:1px solid rgba(183,255,69,.45);border-radius:50%}
+.cursor-ring.hover{width:70px;height:70px;background:rgba(183,255,69,.1);border-color:var(--accent)}
+.cursor-dot.press{background:var(--accent)}
+.cursor-dot.hidden-cursor,.cursor-ring.hidden-cursor{opacity:0}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.reveal.visible{opacity:1;transform:none}.delay-1{transition-delay:.1s}.delay-2{transition-delay:.2s}.delay-3{transition-delay:.3s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}@keyframes marquee{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}@keyframes blink{50%{opacity:.25}}
+@keyframes cursor-ripple{0%{opacity:.7;transform:translate(-50%,-50%) scale(.25)}70%{opacity:.22}100%{opacity:0;transform:translate(-50%,-50%) scale(2.2)}}
+
+.rental-card:has(.has-game-clip){overflow:visible}.rental-card:has(.has-game-clip:hover){z-index:5}.rental-thumb.has-game-clip{position:relative;overflow:visible;z-index:1}.game-clip-bubble{position:absolute;right:18px;bottom:18px;width:min(330px,calc(100% - 36px));aspect-ratio:16/9;overflow:hidden;border:2px solid var(--lime);border-radius:18px;background:#08090b;box-shadow:0 18px 50px rgba(0,0,0,.55);opacity:0;pointer-events:auto;cursor:pointer;transform:translateY(14px) scale(.92);transform-origin:bottom right;transition:opacity .25s ease,transform .25s ease}.rental-thumb.has-game-clip:hover{z-index:5}.rental-thumb.has-game-clip:hover .game-clip-bubble,.rental-thumb.has-game-clip:focus-within .game-clip-bubble{opacity:1;transform:translateY(0) scale(1)}.game-clip-bubble iframe,.game-clip-bubble video{display:block;width:100%;height:100%;border:0;object-fit:cover;pointer-events:none}.game-clip-label{position:absolute!important;right:10px;bottom:8px;padding:5px 8px;background:rgba(0,0,0,.72);border-radius:999px;color:#fff!important;font:700 10px "Space Grotesk";letter-spacing:.05em}
+.game-clip-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:28px;background:rgba(3,5,9,.7);backdrop-filter:blur(18px) saturate(1.35);opacity:0;transition:opacity .22s ease}.game-clip-modal:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 5px,rgba(61,231,255,.06) 6px,transparent 7px),radial-gradient(circle at 50% 50%,transparent 15%,rgba(255,32,154,.12),transparent 58%);mix-blend-mode:screen;animation:clip-electric-noise 1.4s steps(2,end) infinite}.game-clip-modal.is-open{opacity:1}.game-clip-modal-stage{position:relative;z-index:1;width:min(820px,86vw);aspect-ratio:16/9;overflow:hidden;border:1px solid rgba(65,239,255,.75);border-radius:16px;background:#050608;box-shadow:0 0 0 1px rgba(255,35,164,.45),0 0 45px rgba(48,220,255,.35),0 28px 100px rgba(0,0,0,.75);transform:scale(.88) rotate(-1deg);transition:transform .3s cubic-bezier(.2,1.3,.4,1)}.game-clip-modal.is-open .game-clip-modal-stage{transform:scale(1) rotate(0)}.game-clip-modal-stage iframe,.game-clip-modal-stage video{width:100%;height:100%;display:block;border:0;object-fit:contain}.game-clip-modal-close{position:absolute;z-index:2;top:22px;right:24px;width:42px;height:42px;border:1px solid rgba(255,255,255,.45);border-radius:50%;background:rgba(8,10,15,.8);color:#fff;font-size:16px;cursor:pointer}.game-clip-modal-close:hover{border-color:#41efff;color:#41efff;box-shadow:0 0 20px rgba(65,239,255,.5)}@keyframes clip-electric-noise{0%,100%{transform:translate(0);filter:hue-rotate(0)}30%{transform:translate(2px,-1px);filter:hue-rotate(35deg)}65%{transform:translate(-1px,2px);filter:hue-rotate(-25deg)}}
+.rental-card:has(.has-clothing-gallery){overflow:visible}.rental-card:has(.has-clothing-gallery:hover){z-index:6}.rental-thumb.has-clothing-gallery{position:relative;overflow:visible;z-index:1;min-width:0}.rental-thumb.has-clothing-gallery>.clothing-image-bubble{position:absolute}.rental-thumb.has-clothing-gallery>strong{display:block;width:100%;max-width:100%;min-width:0;flex:0 1 auto}.clothing-image-bubble{position:absolute;right:18px;bottom:18px;width:min(300px,calc(100% - 36px));aspect-ratio:4/5;overflow:hidden;border:2px solid #f2c6ff;border-radius:24px 14px 28px 12px;background:#171019;box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 35px rgba(242,198,255,.2);opacity:0;pointer-events:none;transform:translateY(18px) rotate(7deg) scale(.82);transform-origin:bottom right;transition:opacity .3s ease,transform .38s cubic-bezier(.2,1.4,.4,1)}.rental-thumb.has-clothing-gallery:hover{z-index:6}.rental-thumb.has-clothing-gallery:hover .clothing-image-bubble,.rental-thumb.has-clothing-gallery:focus-within .clothing-image-bubble{opacity:1;transform:translateY(0) rotate(-4deg) scale(1);animation:clothing-bubble-wiggle 1.8s ease-in-out infinite}.clothing-image-stack,.clothing-image-stack img{width:100%;height:100%}.clothing-image-stack{position:relative}.clothing-image-stack img{position:absolute;inset:0;object-fit:cover;opacity:0;transform:scale(1.08) rotate(3deg);transition:opacity .45s ease,transform .8s ease}.clothing-image-stack img.is-visible{opacity:1;transform:scale(1) rotate(0)}.clothing-image-label{position:absolute!important;right:12px;bottom:12px;padding:6px 10px;border-radius:999px;background:rgba(10,8,12,.72);color:#fff!important;font:700 10px "Space Grotesk";letter-spacing:.08em}.clothing-image-bubble:after{content:"";position:absolute;inset:8px;border:1px solid rgba(255,255,255,.35);border-radius:18px 10px 22px 8px;pointer-events:none}@keyframes clothing-bubble-wiggle{0%,100%{rotate:-4deg}50%{rotate:4deg}}
+@media(max-width:1000px){
+  .nav-links{display:none}.menu-toggle{display:block}.nav-actions{margin-left:auto}.login-btn{display:none}
+  .hero-content{grid-template-columns:1fr}.hero{padding:120px 0 60px}.hero-visual{height:500px}.hero-copy{position:relative;z-index:3}
+  .category-grid{grid-template-columns:1fr}.category-card{min-height:570px}.products-grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr;gap:35px}.step-line{display:none}
+  .why-layout{grid-template-columns:1fr;gap:60px}
+}
+@media(max-width:680px){
+  .container{width:min(var(--max),calc(100% - 30px))}.nav{height:70px}.brand{font-size:11px}.brand-mark{width:28px;height:28px}
+  .cart-btn span{display:none}.cart-btn{width:40px;justify-content:center;padding:0}
+  .hero{min-height:auto;padding:125px 0 70px}.hero-content{padding-top:0}.hero-subtitle{font-size:13px}.hero-visual{height:420px;margin-top:15px}.card-main{width:280px}.card-image{height:300px}.card-back{width:175px;height:230px;right:0}.card-back strong{font-size:22px}.chip-one{left:-3px}.chip-two{right:-3px}
+  .section{padding:80px 0}.section-heading{display:block;margin-bottom:35px}.section-heading>p{text-align:left;margin-top:17px}.section-heading h2{font-size:40px}
+  .category-card{min-height:520px;padding:20px}.category-content h3{font-size:42px}.category-art .fashion-figure{height:400px;width:185px}
+  .products-grid{grid-template-columns:1fr}.product-media{height:330px}
+  .steps{grid-template-columns:1fr}.step-line{display:none}.step{padding-bottom:8px}.why-grid{grid-template-columns:1fr}.why-card{min-height:160px}
+  .cta-section{min-height:520px}.cta-section:before{width:500px;height:500px}.footer-top{grid-template-columns:1fr 1fr;gap:40px}.footer-brand{grid-column:1/-1}.footer-bottom{gap:15px;line-height:1.5}
+  .nav-links.open{position:absolute;display:flex;flex-direction:column;left:15px;right:15px;top:70px;background:rgba(12,13,15,.98);padding:22px;border:1px solid var(--line);border-radius:0 0 8px 8px;gap:20px}
+  .nav-links.open a:after{display:none}
+  h1{font-size:52px}
+  .drawer{width:100%}
+}
+@media(pointer:coarse){
+  .cursor-dot,.cursor-ring{display:none}
+}
+
+.single-rental-page{--lime:#b7ff2a;--bg:#070809;background:var(--bg);color:#fff;min-height:calc(100vh - 80px);padding:120px 0 130px}.single-rental-page .container{width:min(1180px,calc(100% - 40px));margin:auto}.single-rental-back{display:inline-block;margin-bottom:38px;color:#a6aab1;text-decoration:none;font-size:13px;transition:color .25s}.single-rental-back:hover{color:var(--lime)}.single-rental-detail{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:72px;align-items:center}.single-rental-media{min-height:560px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#15171a;border:1px solid rgba(255,255,255,.1)}.single-rental-media img{width:100%;height:100%;min-height:560px;object-fit:cover}.single-rental-media.is-empty{background:radial-gradient(circle at 50% 40%,rgba(183,255,42,.2),transparent 35%),#15171a}.single-rental-media.is-empty span{font:700 clamp(40px,7vw,90px)/1 "Space Grotesk";letter-spacing:.08em;color:rgba(255,255,255,.15)}.single-rental-content h1{margin:0 0 22px;font-size:clamp(46px,6vw,84px);line-height:.96;letter-spacing:-.055em}.single-rental-excerpt{margin:0 0 24px;color:#b2b6bc;font-size:17px;line-height:1.7}.single-rental-price{display:flex;align-items:baseline;gap:7px;margin:26px 0;font:700 30px/1 "Space Grotesk"}.single-rental-price small{color:#858a91;font:500 12px "DM Sans"}.single-rental-description{margin:0 0 30px;color:#a6aab1;line-height:1.8}.single-rental-description p:first-child{margin-top:0}.single-rental-description p:last-child{margin-bottom:0}.single-rental-content .rental-btn{border:0;font:700 14px "DM Sans";cursor:pointer}.single-rental-content .rental-eyebrow{margin-bottom:20px}
+@media(max-width:800px){.single-rental-page{padding:90px 0}.single-rental-detail{grid-template-columns:1fr;gap:38px}.single-rental-media,.single-rental-media img{min-height:380px}.single-rental-content h1{font-size:clamp(44px,12vw,70px)}}
+
+.single-rental-media{position:relative}.single-rental-media img.single-rental-main-image{width:100%;height:560px;object-fit:cover}.single-rental-arrow{position:absolute;top:50%;z-index:2;display:grid;place-items:center;width:42px;height:42px;padding:0;cursor:pointer;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(7,8,9,.7);color:#fff;font-size:22px;line-height:1;transform:translateY(-50%);transition:background .25s,border-color .25s,color .25s,transform .25s}.single-rental-arrow:hover{border-color:var(--lime);background:var(--lime);color:#080a08;transform:translateY(-50%) scale(1.08)}.single-rental-arrow-prev{left:14px}.single-rental-arrow-next{right:14px}.single-rental-gallery{position:absolute;right:14px;bottom:14px;left:14px;display:flex;gap:8px;overflow-x:auto;padding:6px}.single-rental-gallery-thumb{flex:0 0 68px;width:68px;height:68px;padding:0;cursor:pointer;background:#15171a;border:2px solid transparent;opacity:.7}.single-rental-gallery-thumb.is-active,.single-rental-gallery-thumb:hover{border-color:var(--lime);opacity:1}.single-rental-gallery-thumb img{width:100%;height:100%;min-height:0!important;object-fit:cover}
+@media(max-width:800px){.single-rental-media img.single-rental-main-image{height:380px}}
+
+.single-rental-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.single-rental-heart{position:static;flex:0 0 54px;width:54px;height:54px;background:transparent;border-color:rgba(255,255,255,.22);font-size:22px}.single-rental-heart:hover{border-color:var(--lime);color:var(--lime);background:rgba(183,255,42,.08);transform:translateY(-3px)}
+.single-rental-content .rental-btn-primary:hover,.single-rental-content .rental-btn-primary:hover span{color:#080a08}
+
+.account-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:70px;border:1px solid var(--line);background:var(--line)}.account-summary div{display:flex;flex-direction:column;gap:12px;padding:24px;background:#0e1012}.account-summary span{font-size:10px;letter-spacing:.14em;color:#858a91}.account-summary strong{font-size:16px;overflow-wrap:anywhere}@media(max-width:680px){.account-summary{grid-template-columns:1fr}}
+
+/* THUE CA THE GIOI - 2 RENTAL PAGES */
+.rental-hero{position:relative;isolation:isolate}
+.rental-hero:before{content:"";position:absolute;z-index:0;inset:-50%;pointer-events:none;background:conic-gradient(from 40deg at 72% 38%,transparent 0 16%,rgba(255,60,172,.13) 22%,transparent 30% 44%,rgba(114,230,255,.15) 51%,transparent 60% 72%,rgba(183,255,69,.12) 79%,transparent 88%);filter:blur(22px);animation:rental-rgb-orbit 20s linear infinite}
+.rental-hero:after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 6px,rgba(114,230,255,.025) 7px,transparent 8px),radial-gradient(ellipse at 70% 40%,transparent 0 22%,rgba(7,8,9,.18) 55%,rgba(7,8,9,.88) 100%);mix-blend-mode:screen;opacity:.55;animation:rental-scan 8s linear infinite}
+.rental-hero>.container{position:relative;z-index:2}
+@keyframes rental-rgb-orbit{to{transform:rotate(360deg)}}
+@keyframes rental-scan{from{background-position:0 -20px,0 0}to{background-position:0 130px,0 0}}
+.rental-hero{min-height:calc(100vh + 35px);display:flex;align-items:center}
+@media(max-width:680px){.rental-hero{min-height:auto;display:block}}
+@media (prefers-reduced-motion:reduce){.rental-hero:before,.rental-hero:after{animation:none}}
+.rental-page{--lime:#b7ff2a;--bg:#070809;--line:rgba(255,255,255,.1);background:var(--bg);color:#fff;min-height:100vh}.rental-page *{box-sizing:border-box}.rental-page .container{width:min(1180px,calc(100% - 40px));margin:auto}.rental-hero{padding:120px 0 85px;overflow:hidden;background:radial-gradient(circle at 78% 25%,rgba(183,255,42,.1),transparent 28%),radial-gradient(circle at 10% 80%,rgba(100,70,255,.12),transparent 30%),#070809}.rental-eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;color:#aaaeb4;margin-bottom:22px}.rental-eyebrow span{display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 14px rgba(183,255,42,.7)}.rental-hero h1{max-width:800px;margin:0;font-size:clamp(48px,7vw,92px);line-height:.92;letter-spacing:-.055em;font-weight:800}.rental-hero h1 em{color:#73777d;font-style:normal}.rental-hero p{max-width:610px;margin:28px 0 34px;color:#a6aab1;line-height:1.8;font-size:16px}.rental-actions{display:flex;gap:12px;flex-wrap:wrap}.rental-btn{display:inline-flex;align-items:center;gap:18px;min-height:54px;padding:0 22px;border-radius:10px;text-decoration:none;font-weight:700;transition:.3s}.rental-btn-primary{background:var(--lime);color:#080a08}.rental-btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 35px rgba(183,255,42,.18)}.rental-btn-ghost{color:#fff;border:1px solid var(--line);background:rgba(255,255,255,.025)}.rental-btn-ghost:hover{border-color:rgba(183,255,42,.5);background:rgba(183,255,42,.06);transform:translateY(-3px)}.rental-toolbar{padding:80px 0 110px;border-top:1px solid rgba(255,255,255,.06)}.rental-section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:30px}.rental-section-head h2{margin:0;font-size:clamp(32px,4vw,52px);letter-spacing:-.04em}.rental-search input{width:260px;height:48px;padding:0 16px;border:1px solid var(--line);border-radius:9px;outline:0;color:#fff;background:#0e1012}.rental-search input:focus{border-color:rgba(183,255,42,.55);box-shadow:0 0 0 3px rgba(183,255,42,.06)}.rental-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}.rental-filters button{cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:10px 16px;color:#a8acb2;background:#0c0e10;transition:.25s}.rental-filters button:hover,.rental-filters button.is-active{color:#0a0c09;border-color:var(--lime);background:var(--lime)}.rental-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.rental-card{overflow:hidden;border:1px solid var(--line);border-radius:16px;background:#0d1012;transition:.35s}.rental-card:hover{transform:translateY(-8px);border-color:rgba(183,255,42,.3);box-shadow:0 25px 55px rgba(0,0,0,.35)}.rental-thumb{height:250px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;min-width:0;background-size:cover;background-position:center;transition:.5s}.rental-card:hover .rental-thumb{transform:scale(1.025)}.rental-thumb span{align-self:flex-start;font-size:9px;letter-spacing:.16em;padding:7px 9px;border:1px solid rgba(255,255,255,.2);border-radius:5px;background:rgba(0,0,0,.25)}.rental-thumb strong{display:block;width:100%;max-width:100%;min-width:0;flex:0 1 auto;font-size:32px;line-height:1.12;letter-spacing:-.04em;text-align:left;white-space:normal;overflow-wrap:break-word;word-break:normal;hyphens:none}.thumb-purple{background:radial-gradient(circle at 70% 35%,#674b9e,#171121 55%,#08090b)}.thumb-green{background:radial-gradient(circle at 70% 30%,#8b9c58,#1a302a 45%,#080a0b)}.thumb-orange{background:radial-gradient(circle at 70% 35%,#d78332,#4b1e15 45%,#09090a)}.thumb-red{background:radial-gradient(circle at 65% 35%,#bd3030,#371014 48%,#09090a)}.thumb-blue{background:radial-gradient(circle at 70% 30%,#437ca5,#14232f 48%,#08090b)}.thumb-pink{background:radial-gradient(circle at 65% 35%,#b45c91,#35172d 48%,#08090b)}.thumb-black{background:radial-gradient(circle at 70% 30%,#51545a,#161719 45%,#070809)}.thumb-brown{background:radial-gradient(circle at 65% 30%,#9c6849,#3b241c 48%,#08090a)}.thumb-white{background:radial-gradient(circle at 65% 35%,#e9e5d9,#69675f 50%,#161616);color:#111}.thumb-grey{background:radial-gradient(circle at 65% 35%,#92979a,#35383a 50%,#0a0b0c)}.thumb-cream{background:radial-gradient(circle at 65% 35%,#e6d5ae,#665c48 50%,#10100e);color:#111}.rental-card-body{display:flex;justify-content:space-between;gap:15px;padding:20px}.rental-card-body h3{margin:0 0 6px;font-size:17px}.rental-card-body p{margin:0;color:#7e8389;font-size:13px}.rental-price{white-space:nowrap;font-size:20px}.rental-price small{color:#777c82;font-size:11px;font-weight:500}.rental-card-link{display:flex;justify-content:space-between;margin:0 20px 20px;padding-top:15px;border-top:1px solid rgba(255,255,255,.07);color:#cdd0d4;font-size:13px;font-weight:700;text-decoration:none;transition:.25s}.rental-card-link span{color:var(--lime)}.rental-card-link:hover{color:var(--lime);padding-left:4px}.rental-empty{display:none;padding:50px 0;text-align:center;color:#777c82}@media(max-width:900px){.rental-grid{grid-template-columns:repeat(2,1fr)}.rental-section-head{align-items:stretch;flex-direction:column}.rental-search input{width:100%}}@media(max-width:600px){.rental-page .container{width:calc(100% - 28px)}.rental-hero{padding:80px 0 65px}.rental-grid{grid-template-columns:1fr}.rental-thumb{height:220px}.rental-hero h1{font-size:52px}}
+
+
+/* ==========================================================================
+   SEPAY VIETQR PAYMENT MODAL
+   ========================================================================== */
+.sepay-modal {
+  backdrop-filter: blur(8px);
+}
+.sepay-card {
+  width: 720px;
+  max-width: min(720px, calc(100vw - 28px));
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 30px 28px 26px;
+  background: linear-gradient(165deg, #13171e 0%, #0a0c10 100%);
+  border: 1px solid rgba(183, 255, 42, 0.32);
+  border-radius: 18px;
+  box-shadow: 0 0 0 1px rgba(183, 255, 42, 0.1), 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 60px rgba(183, 255, 42, 0.1);
+}
+.sepay-header {
+  margin-bottom: 22px;
+  padding-right: 36px;
+}
+.sepay-badge-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.sepay-vietqr-pill {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #e51f28 0%, #005baa 100%);
+  color: #fff;
+  text-transform: uppercase;
+}
+.sepay-gateway-pill {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(183, 255, 42, 0.14);
+  border: 1px solid rgba(183, 255, 42, 0.4);
+  color: #b7ff2a;
+}
+.sepay-header h3 {
+  margin: 0 0 6px;
+  font: 700 24px/1.2 "Space Grotesk", sans-serif;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+.sepay-desc {
+  margin: 0;
+  font-size: 13px;
+  color: #9ba0aa;
+  line-height: 1.5;
+}
+.sepay-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 22px;
+  align-items: start;
+}
+.sepay-qr-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #08090d;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+}
+.sepay-qr-box {
+  position: relative;
+  width: 228px;
+  height: 228px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.sepay-qr-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.sepay-qr-scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #b7ff2a 50%, transparent);
+  box-shadow: 0 0 8px #b7ff2a, 0 0 16px #b7ff2a;
+  animation: sepayScan 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes sepayScan {
+  0%, 100% { top: 6%; opacity: 0.35; }
+  50% { top: 92%; opacity: 1; }
+}
+.sepay-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  font-size: 12px;
+  color: #cfd4dc;
+}
+.sepay-status-pill.success {
+  background: rgba(40, 167, 69, 0.15);
+  border-color: rgba(40, 167, 69, 0.4);
+  color: #4ade80;
+}
+.sepay-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #b7ff2a;
+  box-shadow: 0 0 10px #b7ff2a;
+  animation: sepayPulse 1.6s infinite ease-in-out;
+}
+.sepay-status-pill.success .sepay-pulse-dot {
+  background: #4ade80;
+  box-shadow: 0 0 10px #4ade80;
+  animation: none;
+}
+@keyframes sepayPulse {
+  0%, 100% { transform: scale(0.9); opacity: 0.6; }
+  50% { transform: scale(1.3); opacity: 1; }
+}
+.sepay-countdown {
+  margin-top: 10px;
+  font-size: 11px;
+  color: #838892;
+}
+.sepay-countdown strong {
+  color: #ffb84d;
+  font-family: "Space Grotesk", monospace;
+  font-size: 13px;
+}
+.sepay-info-column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sepay-field {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+  padding: 9px 12px;
+  transition: border-color 0.25s;
+}
+.sepay-field:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+.sepay-field-amount {
+  background: rgba(183, 255, 42, 0.05);
+  border-color: rgba(183, 255, 42, 0.35);
+}
+.sepay-field-remark {
+  background: rgba(255, 184, 77, 0.05);
+  border-color: rgba(255, 184, 77, 0.3);
+}
+.sepay-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #858a93;
+  margin-bottom: 2px;
+}
+.sepay-val-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sepay-val {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  overflow-wrap: anywhere;
+}
+.sepay-highlight-amount {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: #b7ff2a;
+}
+.sepay-code {
+  font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #e5e9f0;
+}
+.sepay-remark-text {
+  color: #ffb84d;
+}
+.sepay-copy-btn {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  color: #dbe0ea;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.sepay-copy-btn:hover {
+  background: #b7ff2a;
+  border-color: #b7ff2a;
+  color: #080a08;
+  transform: translateY(-1px);
+}
+.sepay-copy-btn.copied {
+  background: #28a745;
+  border-color: #28a745;
+  color: #fff;
+}
+.sepay-alert-note {
+  margin: 6px 0 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #ffb84d;
+  opacity: 0.9;
+}
+.sepay-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.sepay-actions .btn {
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.sepay-actions .btn-ghost {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #e2e7ef;
+}
+.sepay-actions .btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+.sepay-actions .btn-primary {
+  background: #b7ff2a;
+  color: #080a08;
+  border: 1px solid #b7ff2a;
+  box-shadow: 0 4px 18px rgba(183, 255, 42, 0.25);
+}
+.sepay-actions .btn-primary:hover {
+  background: #c5ff47;
+  border-color: #c5ff47;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(183, 255, 42, 0.4);
+}
+#sepayCheckBtn span {
+  display: inline-block;
+  transition: transform 0.3s;
+}
+#sepayCheckBtn.checking span {
+  animation: spinCheck 0.8s linear infinite;
+}
+@keyframes spinCheck {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@media (max-width: 680px) {
+  .sepay-card {
+    padding: 24px 18px 20px;
+  }
+  .sepay-layout {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .sepay-qr-column {
+    padding: 14px;
+  }
+  .sepay-qr-box {
+    width: 200px;
+    height: 200px;
+  }
+  .sepay-actions {
+    flex-direction: column-reverse;
+  }
+  .sepay-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+
+/* ==========================================================================
+   CYBERPUNK WALLET & MULTI-PAYMENT EXTENSION (WALLET / SEPAY / COD / SCRATCH)
+   ========================================================================== */
+
+/* 1. Header Cyber Wallet Chip */
+.wallet-nav-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 100px;
+  background: rgba(183, 255, 42, 0.08);
+  border: 1px solid rgba(183, 255, 42, 0.32);
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.25s var(--ease);
+}
+.wallet-nav-chip:hover {
+  background: rgba(183, 255, 42, 0.18);
+  border-color: #b7ff2a;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(183, 255, 42, 0.25);
+}
+.wallet-nav-icon {
+  color: #b7ff2a;
+  font-size: 13px;
+  animation: sepayPulse 2s infinite ease-in-out;
+}
+.wallet-nav-label {
+  font-size: 11px;
+  color: #8c929e;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.wallet-nav-balance {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #b7ff2a;
+}
+.wallet-nav-plus {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-left: 2px;
+  border-radius: 50%;
+  background: #b7ff2a;
+  color: #08090b;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+/* 2. Payment Method Selector in Checkout */
+.payment-method-group {
+  margin: 16px 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.payment-group-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #8b909a;
+  margin-bottom: 2px;
+}
+.payment-option-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  transition: all 0.25s var(--ease);
+}
+.payment-option-card:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+.payment-option-card.active {
+  background: rgba(183, 255, 42, 0.06);
+  border-color: #b7ff2a;
+  box-shadow: 0 0 25px rgba(183, 255, 42, 0.12);
+}
+.payment-option-card input[type="radio"] {
+  display: none;
+}
+.payment-option-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.25s;
+}
+.payment-option-card.active .payment-option-icon {
+  background: rgba(183, 255, 42, 0.15);
+  border-color: rgba(183, 255, 42, 0.4);
+  color: #b7ff2a;
+}
+.payment-option-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.payment-option-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.payment-option-content strong {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+}
+.payment-option-content small {
+  font-size: 11px;
+  color: #8c929e;
+  line-height: 1.4;
+}
+.payment-wallet-tag {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(183, 255, 42, 0.15);
+  color: #b7ff2a;
+  border: 1px solid rgba(183, 255, 42, 0.3);
+}
+.payment-option-radio-mark {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+.payment-option-card.active .payment-option-radio-mark {
+  border-color: #b7ff2a;
+  background: #b7ff2a;
+  box-shadow: 0 0 10px #b7ff2a;
+}
+
+/* 3. Account Page Wallet Styling */
+.account-summary-wallet {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+.account-wallet-cell {
+  background: linear-gradient(145deg, #121815, #0c1012) !important;
+  border-left: 2px solid #b7ff2a !important;
+}
+.account-wallet-balance-num {
+  color: #b7ff2a !important;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 20px !important;
+}
+.account-wallet-topup-btn {
+  margin-top: 6px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  background: #b7ff2a;
+  color: #080a08;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.account-wallet-topup-btn:hover {
+  background: #c5ff47;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(183, 255, 42, 0.3);
+}
+.account-wallet-history {
+  margin-top: 36px;
+  padding: 24px 28px;
+  border-radius: 14px;
+  background: #0d1013;
+  border: 1px solid var(--line);
+}
+.account-wallet-history-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.account-wallet-history-head h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+.wallet-history-topup-link {
+  background: transparent;
+  color: #b7ff2a;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.wallet-history-topup-link:hover {
+  text-decoration: underline;
+}
+.account-wallet-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.wallet-log-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.wallet-log-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.wallet-log-item.in .wallet-log-icon {
+  background: rgba(40, 167, 69, 0.15);
+  color: #4ade80;
+}
+.wallet-log-item.out .wallet-log-icon {
+  background: rgba(255, 184, 77, 0.15);
+  color: #ffb84d;
+}
+.wallet-log-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.wallet-log-info strong {
+  font-size: 13px;
+  color: #fff;
+}
+.wallet-log-info small {
+  font-size: 11px;
+  color: #7b818d;
+}
+.wallet-log-amount {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+}
+.wallet-log-amount.plus {
+  color: #4ade80;
+}
+.wallet-log-amount.minus {
+  color: #ffb84d;
+}
+
+/* 4. Wallet Topup Modal Styling */
+.topup-modal {
+  backdrop-filter: blur(8px);
+}
+.topup-card {
+  width: 580px;
+  max-width: min(580px, calc(100vw - 28px));
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 30px 28px 26px;
+  background: linear-gradient(165deg, #13171e 0%, #0a0c10 100%);
+  border: 1px solid rgba(183, 255, 42, 0.32);
+  border-radius: 18px;
+  box-shadow: 0 0 0 1px rgba(183, 255, 42, 0.1), 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 60px rgba(183, 255, 42, 0.1);
+}
+.topup-header {
+  margin-bottom: 20px;
+  padding-right: 36px;
+}
+.topup-header h3 {
+  margin: 6px 0 8px;
+  font: 700 24px/1.2 "Space Grotesk", sans-serif;
+}
+.topup-current-balance-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 12px;
+  color: #9da3af;
+}
+.topup-current-balance-row strong {
+  color: #b7ff2a;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 14px;
+}
+.topup-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 20px;
+  background: #080a0d;
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.topup-tab-btn {
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 8px;
+  background: transparent;
+  color: #9298a5;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.topup-tab-btn:hover {
+  color: #fff;
+}
+.topup-tab-btn.active {
+  background: rgba(183, 255, 42, 0.14);
+  color: #b7ff2a;
+  border: 1px solid rgba(183, 255, 42, 0.4);
+}
+.topup-tab-content {
+  display: none;
+}
+.topup-tab-content.active {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+.topup-preset-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin: 8px 0 16px;
+}
+.topup-preset-btn {
+  padding: 8px 4px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #d8dde6;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.topup-preset-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+.topup-preset-btn.active {
+  background: rgba(183, 255, 42, 0.16);
+  border-color: #b7ff2a;
+  color: #b7ff2a;
+}
+.topup-field-label {
+  font-size: 11px;
+  color: #8c929e;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.topup-input-group {
+  margin-bottom: 18px;
+}
+.topup-input-group label {
+  display: block;
+  font-size: 11px;
+  color: #8c929e;
+  margin-bottom: 6px;
+}
+.topup-input-group input {
+  width: 100%;
+  height: 44px;
+  background: #090b0e;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 14px;
+  color: #fff;
+  font-size: 16px;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+}
+.topup-input-group input:focus {
+  outline: 0;
+  border-color: #b7ff2a;
+}
+.topup-submit-btn {
+  width: 100%;
+  height: 46px;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.topup-qr-result {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+.topup-qr-box {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 8px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.topup-qr-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.topup-qr-meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.topup-meta-item span {
+  display: block;
+  font-size: 10px;
+  text-transform: uppercase;
+  color: #7d838f;
+  margin-bottom: 2px;
+}
+.topup-meta-item strong {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 20px;
+  color: #b7ff2a;
+}
+.topup-remark-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.topup-remark-row code {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffb84d;
+  background: rgba(255, 184, 77, 0.1);
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.topup-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.topup-form-grid select,
+#topupCardForm input {
+  width: 100%;
+  height: 42px;
+  background: #090b0e;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 12px;
+  color: #fff;
+  font-size: 13px;
+  margin-top: 6px;
+}
+.topup-form-grid select:focus,
+#topupCardForm input:focus {
+  outline: 0;
+  border-color: #b7ff2a;
+}
+.topup-card-rate-preview {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: rgba(183, 255, 42, 0.06);
+  border: 1px solid rgba(183, 255, 42, 0.25);
+  border-radius: 8px;
+  margin-bottom: 14px;
+  font-size: 12px;
+}
+.topup-card-rate-preview strong {
+  font-family: "Space Grotesk", sans-serif;
+  color: #b7ff2a;
+  font-size: 16px;
+}
+.topup-card-notice {
+  font-size: 11px;
+  color: #ffb84d;
+  line-height: 1.4;
+  margin: 10px 0 14px;
+}
+
+@media (max-width: 680px) {
+  .account-summary-wallet {
+    grid-template-columns: 1fr !important;
+  }
+  .topup-preset-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .topup-qr-result {
+    flex-direction: column;
+    text-align: center;
+  }
+  .topup-remark-row {
+    justify-content: center;
+  }
+  .topup-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
